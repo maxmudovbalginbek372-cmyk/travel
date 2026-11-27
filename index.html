@@ -1,0 +1,1084 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ipak Yo'li Yo'lnomasi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Rozha+One&display=swap">
+<style>
+/* Layout: lapis night bar and hero with a skyline panorama (Bukhara left, Samarkand right), light workspace below, tile bands between sections, accent colour follows the chosen city */
+:root{
+  --bg:#F2F5F9; --surface:#FFFFFF; --ink:#0E1B33; --muted:#53627D; --line:#D9E1EC;
+  --accent:#0E6E95; --accent-ink:#FFFFFF; --accent-soft:#DDEFF7;
+  --gold:#F0A93A; --gold-soft:#FFF0D3; --gold-ink:#2F1E00;
+  --hotel:#4A4FB5; --hotel-soft:#E6E7F8;
+  --food:#B5700B; --food-soft:#FBEBCF;
+  --hero:#0B1F4A; --hero-2:#16408A; --on-hero:#F4F8FF; --on-hero-muted:#B4C6E8; --hero-line:#F0A93A;
+  --sky-top:#0B1F4A; --sky-bot:#E58F5F; --bld:#091735; --bld-2:#1B3A78;
+  --map-bg:#E8F0F5; --map-grid:#D0DEE7;
+  --shadow:0 1px 2px rgba(14,27,51,.06),0 10px 30px rgba(14,27,51,.08);
+  --font-display:'Rozha One',Georgia,'Times New Roman',serif;
+  --font-body:'Onest',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A1224; --surface:#111C36; --ink:#E8EEFB; --muted:#93A3C4; --line:#22305A;
+    --accent:#4FC3E8; --accent-ink:#06142B; --accent-soft:#123049;
+    --gold:#F2B14C; --gold-soft:#3A2C10; --gold-ink:#2F1E00;
+    --hotel:#A5A9F5; --hotel-soft:#1D2250;
+    --food:#F2B14C; --food-soft:#3A2A10;
+    --hero:#070F25; --hero-2:#0F2754; --on-hero:#F4F8FF; --on-hero-muted:#8FA6D0; --hero-line:#F2B14C;
+    --sky-top:#070F25; --sky-bot:#B5603A; --bld:#030814; --bld-2:#10285A;
+    --map-bg:#0D182E; --map-grid:#1A2B4F;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.3);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A1224; --surface:#111C36; --ink:#E8EEFB; --muted:#93A3C4; --line:#22305A;
+  --accent:#4FC3E8; --accent-ink:#06142B; --accent-soft:#123049;
+  --gold:#F2B14C; --gold-soft:#3A2C10; --gold-ink:#2F1E00;
+  --hotel:#A5A9F5; --hotel-soft:#1D2250;
+  --food:#F2B14C; --food-soft:#3A2A10;
+  --hero:#070F25; --hero-2:#0F2754; --on-hero:#F4F8FF; --on-hero-muted:#8FA6D0; --hero-line:#F2B14C;
+  --sky-top:#070F25; --sky-bot:#B5603A; --bld:#030814; --bld-2:#10285A;
+  --map-bg:#0D182E; --map-grid:#1A2B4F;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.3);
+  color-scheme:dark;
+}
+/* Bukhara: baked brick and gold instead of Samarkand blue */
+:root[data-city="buxoro"]{--accent:#B8431F;--accent-ink:#FFFFFF;--accent-soft:#F8E4DB;--sky-bot:#F0B04A}
+@media (prefers-color-scheme: dark){
+  :root[data-city="buxoro"]:not([data-theme="light"]){--accent:#FF8F66;--accent-ink:#2A0F06;--accent-soft:#3B2018;--sky-bot:#C7893A}
+}
+:root[data-theme="dark"][data-city="buxoro"]{--accent:#FF8F66;--accent-ink:#2A0F06;--accent-soft:#3B2018;--sky-bot:#C7893A}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+h1,h2{font-family:var(--font-display);font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+h3{font-family:var(--font-body);font-weight:700;line-height:1.25;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--accent)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:16px}
+.num{font-variant-numeric:tabular-nums}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(9,23,53,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.1);color:var(--on-hero)}
+.bar .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:10px}
+.brand{font-family:var(--font-display);font-size:1.3rem;white-space:nowrap;color:#fff}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:7px 18px;border-radius:999px;font-weight:600;font-size:.92rem;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.bar .seg{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
+.bar .seg button{color:var(--on-hero-muted)}
+.bar .seg button[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink)}
+.nav{display:flex;gap:2px;overflow-x:auto;margin-left:auto;max-width:100%;scrollbar-width:none}
+.nav a{padding:6px 12px;border-radius:8px;text-decoration:none;color:var(--on-hero-muted);font-weight:600;font-size:.92rem;white-space:nowrap}
+.nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+
+/* hero */
+.hero{background:radial-gradient(760px 380px at 80% 105%,rgba(240,169,58,.32),transparent 62%),linear-gradient(180deg,var(--hero) 0%,var(--hero-2) 100%);color:var(--on-hero);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.075' stroke-width='1.2'%3E%3Crect x='16' y='16' width='40' height='40'/%3E%3Crect x='16' y='16' width='40' height='40' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='8'/%3E%3C/g%3E%3C/svg%3E")}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:center;padding-block:56px 8px}
+.hero h1{font-size:clamp(2.4rem,5.8vw,4.3rem);margin-bottom:18px;color:#fff}
+.hero p.lead{color:var(--on-hero-muted);max-width:44ch;font-size:1.1rem}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 18px;border-radius:12px;font-weight:600;text-decoration:none;font-size:.95rem}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.hero .btn.primary{background:var(--gold);color:var(--gold-ink)}
+.hero .btn.ghost{background:transparent;color:var(--on-hero);border-color:rgba(255,255,255,.35)}
+.glass{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:12px}
+.routemap{width:100%;height:auto;display:block}
+.routemap text{font-family:var(--font-body)}
+.rm-node{cursor:pointer}
+.rm-node:focus-visible{outline:none}
+.rm-node:focus-visible circle.ring{stroke:#fff;stroke-width:3}
+.skyline{position:relative;line-height:0;margin-top:10px}
+.skyline svg{display:block;width:100%;height:clamp(110px,15vw,210px)}
+
+/* sections */
+section.block{padding-block:6px 20px;scroll-margin-top:74px}
+section.block::before{content:"";display:block;height:14px;margin-bottom:32px;background:var(--accent);opacity:.6;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M14 1l5 6-5 6-5-6z'/%3E%3Cpath d='M0 7h5M23 7h5' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x left center;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M14 1l5 6-5 6-5-6z'/%3E%3Cpath d='M0 7h5M23 7h5' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x left center}
+.sec-head{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+.sec-head h2{font-size:clamp(1.9rem,4vw,2.9rem)}
+.sec-head p{color:var(--muted);max-width:62ch;font-size:1.02rem}
+
+/* map workspace */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--surface);padding:7px 15px;border-radius:999px;font-weight:600;font-size:.9rem}
+.chip[aria-pressed="false"]{opacity:.55}
+.chip[aria-pressed="true"]{border-color:var(--c,var(--ink))}
+.chip.tier[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.glyph{width:12px;height:12px;display:inline-block;background:var(--c)}
+.glyph.sight{border-radius:50%}
+.glyph.hotel{border-radius:3px}
+.glyph.food{transform:rotate(45deg) scale(.82);border-radius:2px}
+.t-sight{--c:var(--accent)} .t-hotel{--c:var(--hotel)} .t-food{--c:var(--food)}
+.work{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
+.mapbox{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.mapbox svg{display:block;width:100%;height:auto}
+.mapbox .cap{padding:11px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+.m-bg{fill:var(--map-bg)} .grid{stroke:var(--map-grid);stroke-width:1}
+.m-text{fill:var(--muted);font-size:13px;font-family:var(--font-body)}
+.pin{cursor:pointer;filter:drop-shadow(0 2px 3px rgba(9,23,53,.35))}
+.pin .shape{fill:var(--c);stroke:#fff;stroke-width:2.5}
+.pin:hover .shape{stroke:var(--ink)}
+.pin:focus-visible{outline:none}
+.pin:focus-visible .shape{stroke:var(--ink);stroke-width:3}
+.pin .ring{fill:none;stroke:var(--ink);stroke-width:2.5}
+.pin-label rect{fill:var(--ink)}
+.pin-label text{fill:var(--bg);font-size:14px;font-weight:700;font-family:var(--font-body)}
+.side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.detail{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.detail .art{margin:-18px -18px 0;width:calc(100% + 36px);max-width:none;border-radius:0}
+.detail h3{font-family:var(--font-display);font-weight:400;font-size:1.6rem}
+.kind{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;color:var(--c)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:.93rem}
+.facts dt{color:var(--muted)} .facts dd{margin:0;font-weight:600;min-width:0}
+.detail .acts{display:flex;gap:8px;flex-wrap:wrap}
+.note{font-size:.84rem;color:var(--muted)}
+.plist{background:var(--surface);border:1px solid var(--line);border-radius:22px;max-height:380px;overflow-y:auto}
+.plist button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:transparent;padding:11px 16px;border-bottom:1px solid var(--line)}
+.plist button:last-child{border-bottom:0}
+.plist button:hover{background:var(--bg)}
+.plist button[aria-current="true"]{background:var(--accent-soft)}
+.plist .nm{font-weight:600;min-width:0}
+.plist .sub{display:block;font-size:.82rem;color:var(--muted);font-weight:400}
+
+.realmap{border-top:0;border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--accent-soft);color:var(--ink);padding:12px 16px}
+.realmap strong{font-size:.9rem;margin-right:4px}
+.btn.small{padding:6px 13px;font-size:.85rem;border-radius:10px}
+.dayhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.dayhead h4{margin:0 !important}
+
+/* city banner */
+.banner{position:relative;height:clamp(190px,28vw,270px);border-radius:22px;overflow:hidden;background:var(--sky-top);margin-bottom:20px;box-shadow:var(--shadow)}
+.banner svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bn-text{position:relative;padding:18px 22px;max-width:60%;color:var(--on-hero)}
+.bn-name{font-family:var(--font-display);font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.05;color:#fff}
+.bn-sub{color:var(--on-hero-muted);font-size:.95rem;margin-top:6px}
+
+/* transport */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{border:1.5px solid var(--line);background:var(--surface);padding:9px 18px;border-radius:12px;font-weight:600}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.opt{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0;box-shadow:var(--shadow)}
+.mode{align-self:flex-start;font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.opt h3{font-size:1.05rem}
+.opt .price{font-family:var(--font-display);font-size:1.4rem;line-height:1.2}
+.opt .time{color:var(--muted);font-size:.92rem}
+.tips{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.tipbox{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}
+.tipbox h3{font-size:1.05rem;margin-bottom:8px}
+.tipbox ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:.94rem}
+.taxi{margin-top:18px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+.taxi h3{font-family:var(--font-display);font-weight:400;font-size:1.5rem;margin-bottom:6px}
+.taxi .fields{margin-top:12px}
+.taxi .out{display:flex;flex-direction:column;gap:8px;background:var(--gold-soft);border-color:var(--gold)}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:0;display:flex;flex-direction:column;gap:10px;min-width:0;overflow:hidden;box-shadow:var(--shadow)}
+.card>*:not(.art){margin-inline:18px}
+.card>*:last-child{margin-bottom:18px}
+.card .art{border-radius:0}
+.card h3{font-size:1.12rem}
+.card .price{font-family:var(--font-display);font-size:1.3rem;line-height:1.2}
+.card .price small{font-family:var(--font-body);font-size:.8rem;color:var(--muted)}
+.badge{align-self:flex-start;font-size:.8rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--c,var(--bg));color:#fff}
+.t-hotel .badge{background:var(--hotel-soft);color:var(--hotel)}
+.t-food .badge{background:var(--food-soft);color:var(--food)}
+.card .grow{flex:1;color:var(--muted);font-size:.93rem}
+.card button.link{align-self:flex-start;background:none;border:0;padding:0;color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* illustrations */
+.art{display:block;width:100%;height:auto;border-radius:14px}
+.artcap{font-size:.74rem;color:var(--muted);margin-top:-6px}
+
+/* tours */
+.tour-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px;align-items:start;margin-top:18px}
+.tlist{display:flex;flex-direction:column;gap:10px}
+.tcard{display:flex;flex-direction:column;gap:4px;text-align:left;width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+.tcard[aria-current="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.tcard .tt{font-family:var(--font-display);font-size:1.2rem;line-height:1.15}
+.tcard .ts{font-size:.86rem;color:var(--muted)}
+.tcard .tp{font-weight:700;font-size:.95rem}
+.tdetail{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);min-width:0}
+.tdetail h3{font-family:var(--font-display);font-weight:400;font-size:1.9rem;margin-bottom:6px}
+.tprice{font-family:var(--font-display);font-size:1.8rem;line-height:1.15}
+.incl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.incl span{background:var(--accent-soft);border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:600}
+.day{margin-top:22px}
+.day h4{margin:0 0 10px;font-family:var(--font-display);font-weight:400;font-size:1.25rem;color:var(--ink)}
+.steps{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--accent);display:flex;flex-direction:column}
+.step{display:flex;gap:10px;align-items:baseline;padding:7px 0;min-width:0}
+.step .tm{width:46px;flex:none;font-size:.85rem;color:var(--muted)}
+.step button{background:none;border:0;padding:0;text-align:left;font-weight:600;min-width:0}
+.step button:hover{text-decoration:underline}
+.step .sub{display:block;font-size:.82rem;color:var(--muted);font-weight:400}
+.step .mv{font-weight:600;min-width:0;color:var(--accent)}
+.tacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow);min-width:0}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label{font-size:.85rem;font-weight:600;color:var(--muted)}
+.field select,.field input{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-width:0}
+.calc .panel:nth-child(2){background:linear-gradient(180deg,var(--hero),var(--hero-2));color:var(--on-hero);border-color:transparent}
+.calc .panel:nth-child(2) .note{color:var(--on-hero-muted)}
+.total{font-family:var(--font-display);font-size:clamp(2.1rem,5vw,3rem);line-height:1.1;color:var(--gold)}
+.rows{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-direction:column}
+.rows li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid rgba(255,255,255,.16);font-size:.95rem}
+.rows li span:last-child{font-weight:600;text-align:right}
+
+footer{margin-top:56px;background:var(--hero);color:var(--on-hero-muted);padding-block:30px 44px;font-size:.88rem}
+footer .wrap{display:flex;flex-direction:column;gap:8px}
+footer strong{color:#fff}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);padding-block:40px 4px}
+  .work,.calc,.taxi,.tour-grid{grid-template-columns:minmax(0,1fr)}
+  .nav{margin-left:0;width:100%}
+  .bn-text{max-width:100%}
+}
+@media (prefers-reduced-motion:no-preference){
+  .skyline svg{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes rise{from{transform:translateY(34px)}to{transform:none}}
+  .pin .shape{transition:stroke .15s}
+}
+html{-webkit-text-size-adjust:100%}body{margin:0}
+</style>
+</head>
+<body>
+
+
+<header class="bar">
+  <div class="wrap">
+    <span class="brand">Ipak Yo'li Yo'lnomasi</span>
+    <div class="seg" role="group" aria-label="Shahar tanlash">
+      <button type="button" data-city="samarqand" aria-pressed="true">Samarqand</button>
+      <button type="button" data-city="buxoro" aria-pressed="false">Buxoro</button>
+    </div>
+    <nav class="nav" aria-label="Bo'limlar">
+      <a href="#xarita-bolimi">Xarita</a>
+      <a href="#tur-bolimi">Turlar</a>
+      <a href="#yol-bolimi">Qanday borish</a>
+      <a href="#mehmonxona-bolimi">Mehmonxonalar</a>
+      <a href="#ovqat-bolimi">Kafe va restoranlar</a>
+      <a href="#hisob-bolimi">Xarajat hisobi</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Samarqand va Buxoroga ipak yo'li bo'ylab</h1>
+      <p class="lead">Joylarni xaritada toping, poyezd, samolyot va taksi narxini solishtiring, mehmonxona va kafe tanlang, safar xarajatini oldindan hisoblang.</p>
+      <div class="cta">
+        <a class="btn primary" href="#xarita-bolimi">Xaritani ochish</a>
+        <a class="btn ghost" href="#tur-bolimi">Tayyor turlar</a>
+        <a class="btn ghost" href="#hisob-bolimi">Xarajatni hisoblash</a>
+      </div>
+    </div>
+    <div class="glass" id="routemap-host"></div>
+  </div>
+  <div class="skyline" id="skyline-host"></div>
+</div>
+
+<main class="wrap">
+  <section class="block" id="xarita-bolimi">
+    <div class="sec-head">
+      <h2 id="map-title">Samarqand xaritasi</h2>
+      <p>Belgini bosing: tavsif, chipta narxi, ish vaqti va yo'nalish tugmasi chiqadi. Pastdagi turlar bilan belgilarni filtrlang.</p>
+    </div>
+    <div id="city-banner"></div>
+    <div class="chips" id="map-filters" role="group" aria-label="Xarita turlari"></div>
+    <div class="work">
+      <div class="mapbox">
+        <div id="map-host"></div>
+        <div class="cap realmap" id="real-map"></div><div class="cap">Bu sxematik xarita: joylar o'zaro masofada ko'rsatilgan, ko'cha va binolar chizilmagan. Haqiqiy xaritada ko'rish uchun yuqoridagi tugmalarni bosing. Mehmonxona va kafe belgilari taxminiy joyda turadi.</div>
+      </div>
+      <div class="side">
+        <div class="detail" id="detail" aria-live="polite"></div>
+        <div class="plist" id="plist"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="tur-bolimi">
+    <div class="sec-head">
+      <h2>Tayyor turlar</h2>
+      <p>Mustaqil yo'nalishda o'zingiz boraverasiz, har kuni qayerga borish, qayerda tunash va ovqatlanish tayyor. Paketda esa yo'l, mehmonxona, ovqat, gid va chiptalar bir narxga kiradi.</p>
+    </div>
+    <div class="seg" id="tour-mode" role="group" aria-label="Tur turi">
+      <button type="button" data-tmode="self" aria-pressed="true">Mustaqil yo'nalish</button>
+      <button type="button" data-tmode="pack" aria-pressed="false">Hammasi ichida paket</button>
+    </div>
+    <div class="tour-grid">
+      <div class="tlist" id="tour-list"></div>
+      <div class="tdetail" id="tour-detail" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="block" id="yol-bolimi">
+    <div class="sec-head">
+      <h2>Qanday borish</h2>
+      <p>Yo'nalishni tanlang. Narxlar taxminiy oraliq, chiptani sotib olishdan oldin rasmiy ilovada tekshiring.</p>
+    </div>
+    <div class="tabs" id="route-tabs" role="group" aria-label="Yo'nalish"></div>
+    <div class="opts" id="route-opts"></div>
+    <div class="tips" id="city-tips"></div>
+    <div class="taxi" id="taxi-host"></div>
+  </section>
+
+  <section class="block" id="mehmonxona-bolimi">
+    <div class="sec-head">
+      <h2 id="hotel-title">Samarqanddagi mehmonxonalar</h2>
+      <p>Narx bir kecha uchun, ikki kishilik xona, so'mda. Mavsum, hafta kuni va bron vaqtiga qarab o'zgaradi.</p>
+    </div>
+    <div class="chips" id="tier-filters" role="group" aria-label="Narx darajasi"></div>
+    <div class="cards" id="hotel-cards"></div>
+  </section>
+
+  <section class="block" id="ovqat-bolimi">
+    <div class="sec-head">
+      <h2 id="food-title">Samarqanddagi kafe va restoranlar</h2>
+      <p>O'rtacha chek bir kishi uchun. Birinchi taom yoki shirinlikdan boshlab to'liq tushlikkacha bo'lgan oraliq.</p>
+    </div>
+    <div class="cards" id="food-cards"></div>
+  </section>
+
+  <section class="block" id="hisob-bolimi">
+    <div class="sec-head">
+      <h2>Safar xarajati hisobi</h2>
+      <p>Toshkentdan boshlab Samarqand va Buxoroni aylanib qaytish uchun taxminiy umumiy summa.</p>
+    </div>
+    <div class="calc">
+      <div class="panel">
+        <div class="fields">
+          <div class="field"><label for="c-people">Odamlar soni</label><input id="c-people" type="number" min="1" max="12" value="2"></div>
+          <div class="field"><label for="c-ns">Samarqandda kecha</label><input id="c-ns" type="number" min="0" max="14" value="2"></div>
+          <div class="field"><label for="c-nb">Buxoroda kecha</label><input id="c-nb" type="number" min="0" max="14" value="2"></div>
+          <div class="field"><label for="c-hotel">Mehmonxona darajasi</label><select id="c-hotel"></select></div>
+          <div class="field"><label for="c-meal">Ovqatlanish</label><select id="c-meal"></select></div>
+          <div class="field"><label for="c-t1">Toshkentdan borish</label><select id="c-t1"></select></div>
+          <div class="field"><label for="c-t2">Samarqand → Buxoro</label><select id="c-t2"></select></div>
+          <div class="field"><label for="c-t3">Qaytish yo'li</label><select id="c-t3"></select></div>
+        </div>
+        <p class="note" style="margin-top:14px">Ikki kishiga bitta xona hisoblanadi. Chipta va muzey kirish narxi bir kishi uchun, taksi esa butun mashina uchun olinadi.</p>
+      </div>
+      <div class="panel" aria-live="polite">
+        <div class="note">Taxminiy jami</div>
+        <div class="total num" id="c-total"></div>
+        <div class="note num" id="c-per"></div>
+        <ul class="rows" id="c-rows"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Muhim:</strong> bu yerdagi narx, ish vaqti va reys vaqtlari taxminiy oraliq sifatida berilgan va jonli ma'lumotdan olinmagan. Bron qilishdan oldin temir yo'l, aviakompaniya, mehmonxona yoki restoranning o'z kanalida tekshiring.</p>
+    <p>Eng qulay mavsum aprel-may va sentabr-oktyabr. Iyul-avgustda kunduzi havo +40 °C dan oshishi mumkin, ziyoratni ertalab va kechqurunga rejalang.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+var BASE_TYPES = {sight:'Diqqatga sazovor joy', hotel:'Mehmonxona', food:'Kafe va restoran'};
+var TIERS = {budget:'Byudjet', mid:"O'rta", boutique:'Boutique', lux:'Lyuks'};
+
+var D = {
+  samarqand:{
+    label:'Samarqand', genitive:'Samarqand', q:'Samarkand',
+    bbox:[66.918,67.022,39.625,39.685],
+    tips:[
+      {h:"Shahar ichida",l:["Yandex Go taksi markaz ichida odatda 10 000–30 000 so'm.","Registon, Go'ri Amir va Bibixonim bir-biriga yaqin, ularni piyoda aylanish mumkin.","Ulug'bek rasadxonasi va Afrosiyob muzeyiga taksi olish qulay."]},
+      {h:"Vokzal va aeroport",l:["Temir yo'l vokzali markazdan taxminan 5 km, taksi 15 000–30 000 so'm.","Aeroport shimoli-sharqda, markazga taksi 20 000–40 000 so'm.","Afrosiyob poyezdlari kunlik jadval bilan qatnaydi, yozda oldindan chipta oling."]}
+    ],
+    places:[
+      {id:'s-registon',type:'sight',name:'Registon maydoni',lat:39.6547,lon:66.9758,tag:'Albatta boring',desc:"Ulug'bek, Sherdor va Tillakori madrasalari uchrashgan mashhur maydon. Kechqurun yoritiladi.",price:"40 000–130 000 so'm",hours:'08:00–20:00',time:'1,5–2 soat'},
+      {id:'s-guriamir',type:'sight',name:"Go'ri Amir maqbarasi",lat:39.6485,lon:66.9686,tag:'Tarix',desc:"Amir Temur va avlodlari maqbarasi, ichki zarhal bezaklari bilan mashhur.",price:"30 000–60 000 so'm",hours:'08:00–19:00',time:'45 daqiqa'},
+      {id:'s-bibixonim',type:'sight',name:'Bibixonim masjidi',lat:39.6609,lon:66.9791,tag:'Tarix',desc:"Amir Temur qurdirgan katta jome masjidi. Qarshisida Siyob bozori joylashgan.",price:"30 000–60 000 so'm",hours:'08:00–19:00',time:'45 daqiqa'},
+      {id:'s-siyob',type:'sight',name:'Siyob bozori',lat:39.6618,lon:66.9808,tag:'Mazali',desc:"Non, quruq mevalar, holva va ziravorlar bozori. Samarqand noni shu yerda eng yaxshi.",price:'Kirish bepul',hours:'07:00–18:00',time:'1 soat'},
+      {id:'s-shohizinda',type:'sight',name:'Shohizinda majmuasi',lat:39.6644,lon:66.9886,tag:'Suratga',desc:"Moviy kashinli maqbaralar ko'chasi, suratga olish uchun eng chiroyli joylardan.",price:"30 000–60 000 so'm",hours:'08:00–19:00',time:'1 soat'},
+      {id:'s-xizr',type:'sight',name:'Hazrati Xizr masjidi',lat:39.6632,lon:66.9843,tag:'Manzara',desc:"Shohizinda va Siyob orasidagi tepalikdagi eski masjid, shaharga ochiq ko'rinish.",price:'Bepul',hours:'Kun bo\'yi',time:'20 daqiqa'},
+      {id:'s-ulugbek',type:'sight',name:"Ulug'bek rasadxonasi",lat:39.6757,lon:66.9922,tag:'Fan',desc:"XV asr rasadxonasining qoldig'i va kichik muzey.",price:"30 000–70 000 so'm",hours:'09:00–18:00',time:'1 soat'},
+      {id:'s-afrosiyob',type:'sight',name:'Afrosiyob muzeyi',lat:39.6713,lon:66.9985,tag:'Muzey',desc:"Qadimiy Samarqand shahri xarobalari va mashhur devoriy suratlar.",price:"20 000–40 000 so'm",hours:'09:00–17:00',time:'1 soat'},
+
+      {id:'h-registanplaza',type:'hotel',tier:'mid',name:'Hotel Registan Plaza',lat:39.6540,lon:66.9742,desc:"Registonga yaqin, nonushta kiritilgan, hovlili 4 yulduzli mehmonxona.",price:"900 000–1 600 000 so'm",area:'Registon atrofi'},
+      {id:'h-emirkhan',type:'hotel',tier:'boutique',name:'Emirkhan Hotel',lat:39.6556,lon:66.9712,desc:"Sharqona uslubdagi boutique mehmonxona, tinch hovli va tomdagi terrasa.",price:"1 000 000–1 900 000 so'm",area:'Eski shahar'},
+      {id:'h-grand',type:'hotel',tier:'lux',name:'Grand Samarkand Superior',lat:39.6590,lon:66.9620,desc:"Katta zamonaviy mehmonxona, basseyn va konferens zallari bor.",price:"1 500 000–2 800 000 so'm",area:'Shahar markazi'},
+      {id:'h-platan',type:'hotel',tier:'mid',name:'Platan Hotel',lat:39.6515,lon:66.9718,desc:"Oddiy, toza, Registon va Go'ri Amirga piyoda yetish mumkin.",price:"500 000–900 000 so'm",area:'Registon atrofi'},
+      {id:'h-antica',type:'hotel',tier:'budget',name:'Antica B&B',lat:39.6572,lon:66.9755,desc:"Oilaviy mehmon uyi, kichik hovli va uy nonushtasi.",price:"300 000–550 000 so'm",area:'Eski shahar'},
+
+      {id:'f-platan',type:'food',name:'Platan Restaurant',lat:39.6541,lon:66.9720,cuisine:"Milliy va Yevropa taomlari",price:"90 000–220 000 so'm",dish:"Samarqand oshi, shashlik",desc:"Registon yaqinida, yozda ochiq hovlida o'tirish mumkin."},
+      {id:'f-samarkand',type:'food',name:'Samarkand Restaurant',lat:39.6562,lon:66.9752,cuisine:"Milliy taomlar",price:"100 000–250 000 so'm",dish:"Manti, lag'mon, kabob",desc:"Katta zal, guruh bilan borishga qulay, kechqurun jonli musiqa bo'ladi."},
+      {id:'f-karimbek',type:'food',name:'Karimbek',lat:39.6558,lon:66.9708,cuisine:"Milliy taomlar",price:"90 000–200 000 so'm",dish:"Qo'y go'shtli taomlar, sho'rva",desc:"Eski shahar yaqinidagi mashhur joy, tushlik payti odam ko'p bo'ladi."},
+      {id:'f-bibixonim',type:'food',name:'Bibixonim choyxonasi',lat:39.6602,lon:66.9787,cuisine:"Choyxona",price:"50 000–130 000 so'm",dish:"Choy, samsa, Samarqand noni",desc:"Bibixonim masjidi yonida, tomosha qilib dam olish uchun qulay."},
+      {id:'f-oldcity',type:'food',name:'Old City',lat:39.6505,lon:66.9735,cuisine:"Milliy va kafe menyusi",price:"70 000–170 000 so'm",dish:"Palov, shirinliklar",desc:"Go'ri Amir tomonda, hamyonbop narxlarda tinch o'tirish joyi."}
+    ]
+  },
+  buxoro:{
+    label:'Buxoro', genitive:'Buxoro', q:'Bukhara',
+    bbox:[64.363,64.467,39.755,39.815],
+    tips:[
+      {h:"Shahar ichida",l:["Eski shahar kichik, asosiy joylarni piyoda 2–3 soatda aylanib chiqish mumkin.","Sitorai Mohi-Xosa shahar chetida, taksi 25 000–40 000 so'm.","Kechqurun Labi Hovuz atrofi eng jonli, kafelarda joy oldindan band bo'ladi."]},
+      {h:"Vokzal va aeroport",l:["Poyezd vokzali Kogon shahrida, markazdan taxminan 12 km, taksi 40 000–70 000 so'm.","Buxoro aeroporti markazdan taxminan 4 km, taksi 15 000–30 000 so'm.","Kunduzgi ziyoratni ertalab boshlang, tushlikda eski shahar issiq bo'ladi."]}
+    ],
+    places:[
+      {id:'s-labihovuz',type:'sight',name:'Labi Hovuz',lat:39.7745,lon:64.4271,tag:'Albatta boring',desc:"Eski hovuz atrofidagi choyxonalar va madrasalar (Nodir Devonbegi, Ko'kaldosh). Kechqurun jonli.",price:'Bepul',hours:'Kun bo\'yi',time:'1,5 soat'},
+      {id:'s-ark',type:'sight',name:"Ark qal'asi",lat:39.7752,lon:64.4112,tag:'Tarix',desc:"Buxoro xonlarining ming yillik qarorgohi, ichida muzeylar bor.",price:"30 000–60 000 so'm",hours:'09:00–18:00',time:'1,5 soat'},
+      {id:'s-kalon',type:'sight',name:'Poyi Kalon majmuasi',lat:39.7757,lon:64.4163,tag:'Suratga',desc:"Kalon minorasi, Kalon masjidi va Mir Arab madrasasi bir maydonda.",price:"30 000–50 000 so'm",hours:'Kun bo\'yi',time:'1 soat'},
+      {id:'s-chorminor',type:'sight',name:'Chor Minor',lat:39.7793,lon:64.4367,tag:'Belgi',desc:"To'rt minorali kichik madrasa, shahar belgilaridan biri.",price:"15 000–30 000 so'm",hours:'09:00–18:00',time:'30 daqiqa'},
+      {id:'s-somoniy',type:'sight',name:'Ismoil Somoniy maqbarasi',lat:39.7770,lon:64.4122,tag:'Tarix',desc:"X asrdagi g'isht naqshli noyob maqbara, Markaziy Osiyoning eng qadimiylaridan.",price:"20 000–40 000 so'm",hours:'09:00–18:00',time:'30 daqiqa'},
+      {id:'s-toqi',type:'sight',name:'Toqi Zargaron savdo gumbazlari',lat:39.7743,lon:64.4195,tag:'Xarid',desc:"Qadimiy usti yopiq bozorlar: gilam, kulolchilik, kashta va zargarlik.",price:'Kirish bepul',hours:'09:00–19:00',time:'1 soat'},
+      {id:'s-bolohovuz',type:'sight',name:'Bolo Hovuz masjidi',lat:39.7754,lon:64.4090,tag:'Manzara',desc:"Arkning qarshisida o'ymakor yog'och ustunli ayvoni bilan mashhur masjid.",price:'Bepul',hours:'Kun bo\'yi',time:'20 daqiqa'},
+      {id:'s-sitorai',type:'sight',name:'Sitorai Mohi-Xosa saroyi',lat:39.8050,lon:64.3913,tag:'Shahar chetida',desc:"Oxirgi Buxoro amirining shahar tashqarisidagi yozgi saroyi.",price:"30 000–60 000 so'm",hours:'09:00–17:00',time:'1 soat'},
+
+      {id:'h-lyabihouse',type:'hotel',tier:'boutique',name:'Lyabi House',lat:39.7750,lon:64.4260,desc:"Labi Hovuzga yaqin, hovlili eski uy ichidagi boutique mehmonxona.",price:"700 000–1 300 000 so'm",area:'Labi Hovuz'},
+      {id:'h-komil',type:'hotel',tier:'mid',name:'Komil Boutique Hotel',lat:39.7748,lon:64.4245,desc:"Hovli atrofida joylashgan, nonushta kiritilgan, markazga bir necha daqiqa.",price:"600 000–1 100 000 so'm",area:'Eski shahar'},
+      {id:'h-minzifa',type:'hotel',tier:'mid',name:'Minzifa Hotel',lat:39.7738,lon:64.4195,desc:"Toqi Zargaron yaqinida, tomdan Kalon minorasi ko'rinadi.",price:"500 000–950 000 so'm",area:'Toqi Zargaron'},
+      {id:'h-sasha',type:'hotel',tier:'budget',name:'Sasha & Son',lat:39.7760,lon:64.4190,desc:"Mehmon uyi va kichik hovli, oilaviy muhit, byudjet uchun yaxshi.",price:"250 000–500 000 so'm",area:'Eski shahar'},
+      {id:'h-asia',type:'hotel',tier:'lux',name:'Asia Bukhara',lat:39.7745,lon:64.4175,desc:"Markazdagi katta mehmonxona, restoran va xizmat darajasi yuqori.",price:"1 200 000–2 400 000 so'm",area:'Shahar markazi'},
+
+      {id:'f-lyabi',type:'food',name:'Labi Hovuz choyxonalari',lat:39.7746,lon:64.4274,cuisine:"Choyxona",price:"60 000–160 000 so'm",dish:"Shashlik, choy, Buxoro samsasi",desc:"Hovuz bo'yida o'tirib, kechqurun chiroqlarni tomosha qilasiz."},
+      {id:'f-oldbukhara',type:'food',name:'Old Bukhara',lat:39.7745,lon:64.4235,cuisine:"Milliy taomlar",price:"90 000–220 000 so'm",dish:"Buxoro palovi, qazi",desc:"Eski shahar markazida, ichki hovlida joy bor."},
+      {id:'f-minzifarest',type:'food',name:'Minzifa Restaurant',lat:39.7740,lon:64.4197,cuisine:"Milliy va Yevropa taomlari",price:"100 000–230 000 so'm",dish:"Qo'y go'shtli taomlar",desc:"Tomdagi terrasadan kechki shaharni ko'rish mumkin."},
+      {id:'f-bella',type:'food',name:'Bella Italia',lat:39.7742,lon:64.4268,cuisine:"Italyan oshxonasi",price:"100 000–240 000 so'm",dish:"Pitsa, pasta",desc:"Milliy taomdan dam olmoqchi bo'lsangiz, Labi Hovuz yonidagi qulay tanlov."},
+      {id:'f-chasmai',type:'food',name:'Chasmai Mirob',lat:39.7752,lon:64.4182,cuisine:"Milliy taomlar",price:"80 000–190 000 so'm",dish:"Palov, lag'mon",desc:"Eski shahar ichida, tushlik uchun mos va tinch."}
+    ]
+  }
+};
+
+var ROUTES = {
+  ts:{label:'Toshkent → Samarqand', opts:[
+    {mode:'Poyezd',name:'Afrosiyob tezyurar',time:"2 soat 10 daq – 2 soat 30 daq",price:"250 000–420 000 so'm",note:"Eng qulay va tez variant. Ekonom va biznes sinf bor, kuniga bir necha reys."},
+    {mode:'Poyezd',name:'Sharq tezkor poyezdi',time:"3 soat 30 daq – 4 soat 30 daq",price:"110 000–200 000 so'm",note:"Sekinroq, lekin ancha arzon. Kechki va tungi reyslar bo'ladi."},
+    {mode:'Taksi',name:'Shaharlararo taksi',time:"3,5–4,5 soat",price:"600 000–1 000 000 so'm (mashinaga)",note:"Bir necha kishi bo'lsangiz, bir kishiga narx poyezd bilan tenglashadi."},
+    {mode:'Avtobus',name:'Avtobus yoki marshrutka',time:"4–5 soat",price:"100 000–150 000 so'm",note:"Eng arzon, lekin yo'lda to'xtashlar ko'p bo'ladi."},
+    {mode:'Samolyot',name:"Ichki aviareys",time:"≈ 1 soat",price:"Reysga qarab",note:"Toshkent–Samarqand reyslari kam yoki mavsumiy. Poyezd odatda tezroq va qulayroq."}
+  ]},
+  tb:{label:'Toshkent → Buxoro', opts:[
+    {mode:'Samolyot',name:"Toshkent → Buxoro aviareysi",time:"≈ 1 soat 10 daq",price:"450 000–950 000 so'm",note:"Eng tez yo'l. Buxoro aeroporti markazdan taxminan 4 km."},
+    {mode:'Poyezd',name:'Afrosiyob tezyurar',time:"4–5 soat",price:"400 000–650 000 so'm",note:"Samarqand orqali boradi. Yo'lda to'xtab, Samarqandni ham ko'rish mumkin."},
+    {mode:'Poyezd',name:'Sharq tezkor poyezdi',time:"6,5–8 soat",price:"200 000–320 000 so'm",note:"Arzon, kupe va plackart bor, kechasi yo'lga chiqish qulay."},
+    {mode:'Taksi',name:'Shaharlararo taksi',time:"7–8 soat",price:"1 000 000–1 800 000 so'm (mashinaga)",note:"Uzoq yo'l, faqat guruh bilan va oldindan kelishib borish tavsiya etiladi."}
+  ]},
+  sb:{label:'Samarqand ↔ Buxoro', opts:[
+    {mode:'Poyezd',name:'Afrosiyob yoki Sharq',time:"1 soat 45 daq – 2 soat 30 daq",price:"160 000–260 000 so'm",note:"Eng qulay. Buxoro vokzali Kogon shahrida, markazgacha taksi kerak."},
+    {mode:'Taksi',name:"Shaharlararo taksi (o'rindiq)",time:"3–3,5 soat",price:"100 000–150 000 so'm (bir o'rin)",note:"Ko'p kishi uchun mashinani to'liq olish ham mumkin."},
+    {mode:'Taksi',name:'Butun mashina',time:"3–3,5 soat",price:"600 000–800 000 so'm",note:"Shahar markazidan shahar markazigacha olib boradi, vokzalga bormaysiz."},
+    {mode:'Avtobus',name:'Avtobus',time:"≈ 4 soat",price:"70 000–100 000 so'm",note:"Eng arzon, jadvaldan oldin avtovokzalda aniqlang."}
+  ]}
+};
+
+var HOTEL_PRICE = {budget:{label:"Byudjet (taxminan 300 000 so'm / xona)",v:300000},mid:{label:"O'rta (taxminan 750 000 so'm / xona)",v:750000},boutique:{label:"Boutique (taxminan 1 400 000 so'm / xona)",v:1400000},lux:{label:"Lyuks (taxminan 2 400 000 so'm / xona)",v:2400000}};
+var MEAL = {cheap:{label:"Tejamkor (kuniga ≈ 90 000 so'm)",v:90000},mid:{label:"O'rta (kuniga ≈ 200 000 so'm)",v:200000},good:{label:"Yaxshi (kuniga ≈ 400 000 so'm)",v:400000}};
+var SIGHTS_PER_DAY = 120000;
+var T1 = [{n:'Afrosiyob → Samarqand',v:330000,per:'p'},{n:'Sharq poyezdi → Samarqand',v:150000,per:'p'},{n:'Taksi (butun mashina) → Samarqand',v:800000,per:'c'},{n:'Samolyot → Buxoro',v:650000,per:'p'},{n:'Afrosiyob → Buxoro',v:520000,per:'p'},{n:'Kerak emas',v:0,per:'p',none:true}];
+var T2 = [{n:'Poyezd Samarqand → Buxoro',v:210000,per:'p'},{n:"Taksi (bir o'rin)",v:125000,per:'p'},{n:'Taksi (butun mashina)',v:700000,per:'c'},{n:'Kerak emas',v:0,per:'p',none:true}];
+var T3 = [{n:'Samolyot Buxoro → Toshkent',v:650000,per:'p'},{n:'Afrosiyob Buxoro → Toshkent',v:520000,per:'p'},{n:'Sharq Buxoro → Toshkent',v:250000,per:'p'},{n:'Afrosiyob Samarqand → Toshkent',v:330000,per:'p'},{n:'Sharq Samarqand → Toshkent',v:150000,per:'p'},{n:'Kerak emas',v:0,per:'p',none:true}];
+function optLabel(o){return o.none?o.n:o.n+" (≈ "+Math.round(o.v/1000)+" 000 so'm"+(o.per==='c'?', mashinaga':'')+")";}
+var PANS = {b:{label:'Faqat nonushta',v:40000},hb:{label:'Nonushta va kechki ovqat',v:140000},fb:{label:"To'liq pansion (kuniga 3 mahal)",v:260000}};
+
+var state = {city:'samarqand', types:{sight:true,hotel:true,food:true}, sel:null, route:'ts', tier:'all', tmode:'self', tour:'t-sam2'};
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function fmt(n){return Math.round(n).toLocaleString('ru-RU').replace(/ | /g,' ')+" so'm";}
+function cityData(){return D[state.city];}
+function placeById(id){var ps=cityData().places;for(var i=0;i<ps.length;i++){if(ps[i].id===id)return ps[i];}return null;}
+function mapsLinks(p){
+  var q=encodeURIComponent(p.name+', '+cityData().q+', Uzbekistan');
+  return {
+    g:'https://www.google.com/maps/search/?api=1&query='+q,
+    gd:'https://www.google.com/maps/dir/?api=1&destination='+q,
+    y:'https://yandex.com/maps/?text='+q,
+    i:'https://www.google.com/search?tbm=isch&q='+q
+  };
+}
+function ygLink(a,b){
+  var u='https://3.redirect.appmetrica.yandex.com/route?';
+  if(a){u+='start-lat='+a.lat+'&start-lon='+a.lon+'&';}
+  return u+'end-lat='+b.lat+'&end-lon='+b.lon+'&level=50&appmetrica_tracking_id=1178268795219780156';
+}
+var HUBS={
+  samarqand:[{name:"Temir yo'l vokzali",lat:39.6676,lon:66.9113},{name:'Samarqand aeroporti',lat:39.7005,lon:66.9838}],
+  buxoro:[{name:"Kogon temir yo'l vokzali",lat:39.7222,lon:64.5517},{name:'Buxoro aeroporti',lat:39.7750,lon:64.4833}]
+};
+var TARIFF={eko:{label:'Ekonom',m:1},kom:{label:'Komfort',m:1.25},biz:{label:'Biznes',m:1.6}};
+var taxiPts=[];
+function km(a,b){
+  var R=6371,t=Math.PI/180,dl=(b.lat-a.lat)*t,dn=(b.lon-a.lon)*t;
+  var h=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dn/2)*Math.sin(dn/2);
+  return 2*R*Math.asin(Math.sqrt(h));
+}
+function renderTaxi(){
+  var c=cityData();
+  taxiPts=HUBS[state.city].concat(c.places);
+  var opts='';
+  taxiPts.forEach(function(p,i){opts+='<option value="'+i+'">'+esc(p.name)+'</option>';});
+  var tar='';
+  Object.keys(TARIFF).forEach(function(k){tar+='<option value="'+k+'">'+TARIFF[k].label+'</option>';});
+  var h='<div class="panel"><h3>Yandex Go taksi, '+esc(c.label)+'</h3><p class="note">Ikki manzilni tanlang, taxminiy narx va vaqt chiqadi. Tugma Yandex Go ilovasini shu yo\'nalish bilan ochadi, buyurtmani ilovada tasdiqlaysiz.</p>'+
+    '<div class="fields"><div class="field"><label for="tx-from">Qayerdan</label><select id="tx-from">'+opts+'</select></div>'+
+    '<div class="field"><label for="tx-to">Qayerga</label><select id="tx-to">'+opts+'</select></div>'+
+    '<div class="field"><label for="tx-tariff">Tarif</label><select id="tx-tariff">'+tar+'</select></div></div></div>'+
+    '<div class="panel out" id="tx-out" aria-live="polite"></div>';
+  $('taxi-host').innerHTML=h;
+  $('tx-from').value='0';
+  $('tx-to').value=String(HUBS[state.city].length);
+  calcTaxi();
+}
+function calcTaxi(){
+  var a=taxiPts[parseInt($('tx-from').value,10)], b=taxiPts[parseInt($('tx-to').value,10)];
+  var out=$('tx-out');
+  if(!a||!b||a===b){out.innerHTML='<p class="note">Qayerdan va qayerga uchun har xil manzil tanlang.</p>';return;}
+  var d=km(a,b)*1.3, tf=TARIFF[$('tx-tariff').value];
+  var base=Math.max(9000,6000+2300*d)*tf.m;
+  var low=Math.round(base*0.85/1000)*1000, high=Math.round(base*1.2/1000)*1000;
+  var mins=Math.max(5,Math.round(d/28*60));
+  out.innerHTML='<div class="note">Taxminiy narx, '+esc(tf.label)+'</div><div class="tprice num">'+fmt(low)+' – '+fmt(high)+'</div><div class="note num">≈ '+d.toFixed(1).replace('.',',')+' km · ≈ '+mins+' daqiqa</div>'+
+    '<a class="btn primary" style="align-self:flex-start" href="'+ygLink(a,b)+'" target="_blank" rel="noopener">Yandex Go\'da ochish</a>'+
+    '<p class="note">Narx talab, vaqt va ob-havoga qarab o\'zgaradi. Shaharlararo yo\'nalishda narxni oldindan kelishing. Vokzal va aeroport joyi taxminiy.</p>';
+}
+
+/* ---------- city banner illustrations ---------- */
+function cityShapes(city,C,W){
+  var b='', i;
+  if(city==='samarqand'){
+    b+='<rect x="196" y="112" width="8" height="78" fill="'+C+'"/><rect x="296" y="112" width="8" height="78" fill="'+C+'"/>';
+    b+='<rect x="214" y="146" width="72" height="44" fill="'+C+'"/><rect x="220" y="130" width="60" height="18" fill="'+C+'"/><path d="M220,130 C220,84 280,84 280,130z" fill="'+C+'"/>';
+    b+='<path d="M236,130 C236,98 244,92 250,90 M264,130 C264,98 256,92 250,90 M250,90 V130" stroke="'+W+'" stroke-width="2" fill="none"/><rect x="248" y="76" width="4" height="16" fill="'+C+'"/>';
+    b+='<path d="M240,190 V164 a10,10 0 0 1 20,0 V190z" fill="'+W+'"/>';
+    b+='<rect x="372" y="66" width="12" height="124" fill="'+C+'"/><rect x="368" y="60" width="20" height="8" rx="3" fill="'+C+'"/>';
+    b+='<rect x="676" y="66" width="12" height="124" fill="'+C+'"/><rect x="672" y="60" width="20" height="8" rx="3" fill="'+C+'"/>';
+    b+='<rect x="388" y="88" width="76" height="102" fill="'+C+'"/><rect x="388" y="88" width="76" height="8" fill="'+W+'"/><path d="M404,190 V134 a22,22 0 0 1 44,0 V190z" fill="'+W+'"/>';
+    b+='<rect x="596" y="88" width="76" height="102" fill="'+C+'"/><rect x="596" y="88" width="76" height="8" fill="'+W+'"/><path d="M612,190 V134 a22,22 0 0 1 44,0 V190z" fill="'+W+'"/>';
+    b+='<rect x="464" y="130" width="132" height="60" fill="'+C+'"/><path d="M490,130 C490,70 570,70 570,130z" fill="'+C+'"/><path d="M510,130 C510,96 516,88 530,84 M550,130 C550,96 544,88 530,84 M530,84 V130" stroke="'+W+'" stroke-width="2" fill="none"/>';
+    for(i=0;i<4;i++){b+='<path d="M'+(474+i*30)+',190 V160 a8,8 0 0 1 16,0 V190z" fill="'+W+'"/>';}
+    b+='<rect x="720" y="150" width="56" height="40" fill="'+C+'"/><path d="M724,150 C724,122 772,122 772,150z" fill="'+C+'"/>';
+  } else {
+    b+='<rect x="30" y="132" width="250" height="58" fill="'+C+'"/>';
+    for(i=0;i<12;i++){b+='<rect x="'+(30+i*21)+'" y="122" width="12" height="10" fill="'+C+'"/>';}
+    b+='<rect x="120" y="100" width="22" height="90" fill="'+C+'"/><rect x="168" y="100" width="22" height="90" fill="'+C+'"/><rect x="116" y="92" width="30" height="10" fill="'+C+'"/><rect x="164" y="92" width="30" height="10" fill="'+C+'"/><path d="M142,190 V148 a13,13 0 0 1 26,0 V190z" fill="'+W+'"/>';
+    b+='<rect x="332" y="118" width="116" height="72" fill="'+C+'"/><path d="M380,190 V150 a18,18 0 0 1 36,0 V190z" fill="'+W+'"/><path d="M338,118 a16,14 0 0 1 32,0z M410,118 a16,14 0 0 1 32,0z" fill="'+C+'"/>';
+    b+='<path d="M488,190 L492,76 h16 L512,190z" fill="'+C+'"/><rect x="491" y="96" width="18" height="6" fill="'+W+'"/><rect x="490" y="124" width="20" height="5" fill="'+W+'"/><rect x="486" y="62" width="28" height="16" fill="'+C+'"/><path d="M486,62 q14,-24 28,0z" fill="'+C+'"/>';
+    b+='<rect x="544" y="136" width="100" height="54" fill="'+C+'"/><path d="M554,136 C554,96 634,96 634,136z" fill="'+C+'"/><rect x="592" y="84" width="4" height="14" fill="'+C+'"/>';
+    b+='<rect x="700" y="146" width="48" height="44" fill="'+C+'"/><path d="M704,146 C704,122 744,122 744,146z" fill="'+C+'"/>';
+    [690,752].forEach(function(px){b+='<rect x="'+px+'" y="122" width="10" height="68" fill="'+C+'"/><circle cx="'+(px+5)+'" cy="119" r="8" fill="'+C+'"/>';});
+    b+='<rect x="304" y="150" width="5" height="40" fill="'+W+'"/><circle cx="306" cy="144" r="18" fill="'+W+'"/>';
+  }
+  return b;
+}
+function cityBanner(city){
+  var C='var(--bld)', W='var(--bld-2)';
+  var name=cityData().label, sub=city==='samarqand'?"Ipak yo'lining yuragi":"Muqaddas eski shahar";
+  var b='<defs><linearGradient id="sky-'+city+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky-top)"/><stop offset="1" style="stop-color:var(--sky-bot)"/></linearGradient></defs>';
+  b+='<rect width="800" height="220" fill="url(#sky-'+city+')"/>';
+  b+='<circle cx="722" cy="70" r="48" fill="var(--gold)" opacity=".25"/><circle cx="722" cy="70" r="24" fill="var(--gold)"/>';
+  b+='<path d="M0,176 Q150,128 300,160 T600,150 T800,168 V196 H0Z" fill="'+W+'" opacity=".7"/>';
+  b+=cityShapes(city,C,W);
+  b+='<rect y="190" width="800" height="30" fill="'+C+'"/>';
+  return '<div class="banner"><svg viewBox="0 0 800 220" preserveAspectRatio="xMidYMax slice" role="img" aria-label="'+esc(name)+' shahri sxematik tasviri">'+b+'</svg><div class="bn-text"><div class="bn-name">'+esc(name)+'</div><div class="bn-sub">'+esc(sub)+'</div></div></div>';
+}
+function renderSkyline(){
+  var C='var(--bld)', W='var(--bld-2)', b='';
+  b+='<circle cx="1180" cy="90" r="96" fill="var(--gold)" opacity=".16"/><circle cx="1180" cy="90" r="30" fill="var(--gold)"/>';
+  b+='<path d="M0,176 Q200,120 420,160 T860,148 T1240,158 T1600,150 V200 H0Z" fill="'+W+'" opacity=".6"/>';
+  b+='<g>'+cityShapes('buxoro',C,W)+'</g><g transform="translate(800,0)">'+cityShapes('samarqand',C,W)+'</g>';
+  b+='<rect y="190" width="1600" height="30" fill="var(--bg)"/>';
+  $('skyline-host').innerHTML='<svg viewBox="0 0 1600 220" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Buxoro va Samarqand siluetlari">'+b+'</svg>';
+}
+function gRoute(names,q,mode){
+  var full=names.map(function(n){return encodeURIComponent(n+', '+q+', Uzbekistan');});
+  if(full.length===1){return 'https://www.google.com/maps/search/?api=1&query='+full[0];}
+  var u='https://www.google.com/maps/dir/?api=1&origin='+full[0]+'&destination='+full[full.length-1]+'&travelmode='+(mode||'driving');
+  if(full.length>2){u+='&waypoints='+full.slice(1,-1).slice(0,8).join('%7C');}
+  return u;
+}
+function yRoute(names,q){
+  var full=names.map(function(n){return encodeURIComponent(n+', '+q+', Uzbekistan');});
+  if(full.length===1){return 'https://yandex.com/maps/?text='+full[0];}
+  return 'https://yandex.com/maps/?rtext='+full.join('~')+'&rtt=auto';
+}
+function nnOrder(list){
+  var left=list.slice(), out=[left.shift()];
+  while(left.length){
+    var last=out[out.length-1], bi=0, bd=1e9;
+    left.forEach(function(p,i){var d=km(last,p);if(d<bd){bd=d;bi=i;}});
+    out.push(left.splice(bi,1)[0]);
+  }
+  return out;
+}
+function renderRealMap(){
+  var c=cityData(), sights=nnOrder(c.places.filter(function(p){return p.type==='sight';}).slice(0,9));
+  var names=sights.map(function(p){return p.name;});
+  var h='<strong>Haqiqiy xaritada ochish</strong>';
+  h+='<a class="btn small" href="'+gRoute(names,c.q,'driving')+'" target="_blank" rel="noopener">Google Maps: barcha diqqatga sazovor joylar</a>';
+  h+='<a class="btn small" href="'+yRoute(names,c.q)+'" target="_blank" rel="noopener">Yandex Xarita: yo\'nalish</a>';
+  h+='<a class="btn small" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('hotels in '+c.q+', Uzbekistan')+'" target="_blank" rel="noopener">Mehmonxonalar</a>';
+  h+='<a class="btn small" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('restaurants in '+c.q+', Uzbekistan')+'" target="_blank" rel="noopener">Restoranlar</a>';
+  $('real-map').innerHTML=h;
+}
+function findPlace(id){
+  var keys=Object.keys(D);
+  for(var k=0;k<keys.length;k++){var ps=D[keys[k]].places;for(var i=0;i<ps.length;i++){if(ps[i].id===id)return {p:ps[i],city:keys[k]};}}
+  return null;
+}
+
+/* ---------- schematic illustrations (page cannot load outside photos) ---------- */
+var ART_KIND={'s-registon':'madrasa','s-guriamir':'mausoleum','s-bibixonim':'mosque','s-siyob':'bazaar','s-shohizinda':'mausoleum','s-xizr':'mosque','s-ulugbek':'observatory','s-afrosiyob':'museum','s-labihovuz':'pool','s-ark':'fort','s-kalon':'minaret','s-chorminor':'chorminor','s-somoniy':'mausoleum','s-toqi':'domes','s-bolohovuz':'museum','s-sitorai':'palace'};
+function art(p){
+  var cap='';
+  if(p.img){return '<img class="art" src="'+esc(p.img)+'" alt="'+esc(p.name)+'">';}
+  var kind=ART_KIND[p.id]||(p.type==='hotel'?'hotel':(p.type==='food'?'food':'mosque'));
+  var base=p.type==='sight'?'accent':p.type;
+  var C='var(--'+base+')', S='var(--'+base+'-soft)', W='var(--surface)';
+  var b='', i, x, j, a;
+  if(kind==='madrasa'){
+    b+='<rect x="36" y="46" width="14" height="86" fill="'+C+'"/><rect x="32" y="40" width="22" height="8" rx="3" fill="'+C+'"/><rect x="270" y="46" width="14" height="86" fill="'+C+'"/><rect x="266" y="40" width="22" height="8" rx="3" fill="'+C+'"/>';
+    b+='<rect x="56" y="84" width="72" height="48" fill="'+C+'"/><rect x="192" y="84" width="72" height="48" fill="'+C+'"/>';
+    b+='<path d="M70,84 a22,20 0 0 1 44,0z" fill="'+C+'"/><path d="M206,84 a22,20 0 0 1 44,0z" fill="'+C+'"/>';
+    [62,84,106,198,220,242].forEach(function(px){b+='<path d="M'+px+',132 V112 a7,7 0 0 1 14,0 V132z" fill="'+W+'"/>';});
+    b+='<rect x="122" y="40" width="76" height="92" fill="'+C+'"/><rect x="122" y="40" width="76" height="8" fill="'+W+'" opacity=".5"/>';
+    b+='<path d="M138,132 V88 a22,22 0 0 1 44,0 V132z" fill="'+W+'"/><path d="M146,132 V90 a14,14 0 0 1 28,0 V132z" fill="'+S+'"/>';
+  } else if(kind==='mausoleum'){
+    b+='<rect x="84" y="70" width="10" height="62" fill="'+C+'"/><rect x="226" y="70" width="10" height="62" fill="'+C+'"/>';
+    b+='<rect x="110" y="86" width="100" height="46" fill="'+C+'"/><rect x="118" y="70" width="84" height="18" fill="'+C+'"/>';
+    b+='<path d="M118,70 C118,26 202,26 202,70z" fill="'+C+'"/><path d="M140,70 C140,38 150,33 160,31 M180,70 C180,38 170,33 160,31 M160,31 V70" stroke="'+W+'" stroke-opacity=".55" fill="none" stroke-width="2"/>';
+    b+='<rect x="158" y="16" width="4" height="16" fill="'+C+'"/><path d="M146,132 V102 a14,14 0 0 1 28,0 V132z" fill="'+W+'"/>';
+  } else if(kind==='mosque'){
+    b+='<rect x="60" y="56" width="90" height="76" fill="'+C+'"/><path d="M80,132 V92 a25,25 0 0 1 50,0 V132z" fill="'+W+'"/><path d="M90,132 V94 a15,15 0 0 1 30,0 V132z" fill="'+S+'"/>';
+    b+='<rect x="150" y="96" width="110" height="36" fill="'+C+'"/><path d="M175,96 C175,56 235,56 235,96z" fill="'+C+'"/><rect x="203" y="46" width="4" height="14" fill="'+C+'"/>';
+    b+='<rect x="262" y="40" width="14" height="92" fill="'+C+'"/><rect x="258" y="34" width="22" height="8" rx="3" fill="'+C+'"/><rect x="262" y="70" width="14" height="5" fill="'+W+'" opacity=".6"/>';
+  } else if(kind==='bazaar'){
+    for(i=0;i<3;i++){
+      x=22+i*98;
+      b+='<path d="M'+x+',66 h84 l8,24 h-100z" fill="'+C+'"/><path d="M'+(x+20)+',66 h14 l-3,24 h-14z" fill="'+W+'" opacity=".55"/><path d="M'+(x+54)+',66 h14 l-2,24 h-14z" fill="'+W+'" opacity=".55"/>';
+      b+='<rect x="'+(x+6)+'" y="90" width="76" height="42" fill="'+W+'"/>';
+      for(j=0;j<3;j++){b+='<circle cx="'+(x+20+j*24)+'" cy="112" r="9" fill="var(--food)"/>';}
+    }
+  } else if(kind==='minaret'){
+    b+='<rect x="40" y="82" width="90" height="50" fill="'+C+'"/><path d="M72,132 V104 a13,13 0 0 1 26,0 V132z" fill="'+W+'"/>';
+    b+='<rect x="190" y="96" width="90" height="36" fill="'+C+'"/><path d="M206,96 C206,62 264,62 264,96z" fill="'+C+'"/>';
+    b+='<path d="M146,132 L150,52 h20 L174,132z" fill="'+C+'"/><rect x="149" y="64" width="22" height="6" fill="'+W+'" opacity=".6"/><rect x="148" y="88" width="24" height="5" fill="'+W+'" opacity=".6"/><rect x="146" y="40" width="28" height="14" fill="'+C+'"/><path d="M146,40 q14,-26 28,0z" fill="'+C+'"/>';
+  } else if(kind==='chorminor'){
+    b+='<rect x="126" y="92" width="68" height="40" fill="'+C+'"/><path d="M130,92 C130,60 190,60 190,92z" fill="'+C+'"/><path d="M146,132 V112 a14,14 0 0 1 28,0 V132z" fill="'+W+'"/>';
+    [96,214].forEach(function(px){b+='<rect x="'+px+'" y="64" width="12" height="68" fill="'+C+'"/><circle cx="'+(px+6)+'" cy="60" r="10" fill="'+C+'"/>';});
+    [112,196].forEach(function(px){b+='<rect x="'+px+'" y="80" width="12" height="52" fill="'+C+'"/><circle cx="'+(px+6)+'" cy="76" r="9" fill="'+C+'"/>';});
+  } else if(kind==='observatory'){
+    b+='<path d="M40,132 A120,120 0 0 1 280,132" fill="none" stroke="'+C+'" stroke-width="10"/>';
+    for(a=0;a<=180;a+=15){var r=a*Math.PI/180;b+='<line x1="'+(160+112*Math.cos(r)).toFixed(1)+'" y1="'+(132-112*Math.sin(r)).toFixed(1)+'" x2="'+(160+128*Math.cos(r)).toFixed(1)+'" y2="'+(132-128*Math.sin(r)).toFixed(1)+'" stroke="'+W+'" stroke-width="2"/>';}
+    b+='<rect x="136" y="98" width="48" height="34" fill="'+C+'"/><path d="M148,132 V114 a12,12 0 0 1 24,0 V132z" fill="'+W+'"/><circle cx="250" cy="38" r="10" fill="'+W+'"/>';
+  } else if(kind==='museum'){
+    b+='<path d="M56,70 L160,32 L264,70z" fill="'+C+'"/><rect x="60" y="70" width="200" height="6" fill="'+C+'"/>';
+    for(i=0;i<6;i++){b+='<rect x="'+(72+i*34)+'" y="78" width="12" height="48" fill="'+C+'"/>';}
+    b+='<rect x="52" y="124" width="216" height="8" fill="'+C+'"/>';
+  } else if(kind==='fort'){
+    b+='<rect x="30" y="70" width="260" height="62" fill="'+C+'"/>';
+    for(i=0;i<13;i++){b+='<rect x="'+(30+i*20)+'" y="60" width="12" height="10" fill="'+C+'"/>';}
+    b+='<rect x="116" y="44" width="24" height="88" fill="'+C+'"/><rect x="180" y="44" width="24" height="88" fill="'+C+'"/>';
+    b+='<rect x="112" y="36" width="32" height="10" fill="'+C+'"/><rect x="176" y="36" width="32" height="10" fill="'+C+'"/>';
+    b+='<path d="M138,132 V100 a22,22 0 0 1 44,0 V132z" fill="'+W+'"/>';
+  } else if(kind==='pool'){
+    [47,273].forEach(function(px){b+='<rect x="'+(px-3)+'" y="72" width="6" height="44" fill="'+C+'"/><circle cx="'+px+'" cy="64" r="22" fill="'+C+'"/>';});
+    b+='<path d="M128,72 L160,52 L192,72z" fill="'+C+'"/><rect x="128" y="72" width="64" height="6" fill="'+C+'"/>';
+    [134,150,166,182].forEach(function(px){b+='<rect x="'+px+'" y="78" width="5" height="34" fill="'+C+'"/>';});
+    b+='<ellipse cx="160" cy="120" rx="112" ry="22" fill="'+W+'" opacity=".8"/><path d="M90,120 q10,-5 20,0 t20,0 M190,124 q10,-5 20,0 t20,0" stroke="'+C+'" fill="none" stroke-width="2"/>';
+  } else if(kind==='domes'){
+    [70,160,250].forEach(function(cx){
+      b+='<rect x="'+(cx-34)+'" y="98" width="68" height="34" fill="'+C+'"/><path d="M'+(cx-30)+',98 C'+(cx-30)+',58 '+(cx+30)+',58 '+(cx+30)+',98z" fill="'+C+'"/><path d="M'+(cx-10)+',132 V114 a10,10 0 0 1 20,0 V132z" fill="'+W+'"/>';
+    });
+  } else if(kind==='palace'){
+    b+='<rect x="40" y="76" width="240" height="56" fill="'+C+'"/><rect x="130" y="52" width="60" height="26" fill="'+C+'"/>';
+    b+='<path d="M40,76 C40,46 86,46 86,76z" fill="'+C+'"/><path d="M234,76 C234,46 280,46 280,76z" fill="'+C+'"/><path d="M138,52 C138,24 182,24 182,52z" fill="'+C+'"/>';
+    for(i=0;i<5;i++){b+='<path d="M'+(58+i*46)+',132 V108 a12,12 0 0 1 24,0 V132z" fill="'+W+'"/>';}
+  } else if(kind==='hotel'){
+    b+='<rect x="22" y="96" width="5" height="36" fill="'+C+'" opacity=".6"/><circle cx="24" cy="90" r="16" fill="'+C+'" opacity=".6"/>';
+    b+='<rect x="44" y="58" width="232" height="8" fill="'+C+'"/><rect x="50" y="64" width="220" height="68" fill="'+C+'"/>';
+    for(i=0;i<5;i++){x=64+i*40;b+='<path d="M'+x+',132 V102 a12,12 0 0 1 24,0 V132z" fill="'+S+'"/><rect x="'+(x+6)+'" y="74" width="12" height="14" rx="6" fill="'+W+'"/>';}
+  } else {
+    b+='<ellipse cx="124" cy="126" rx="82" ry="15" fill="'+W+'"/><path d="M62,122 C74,70 174,70 186,122z" fill="'+C+'"/>';
+    [[96,92],[118,86],[140,92],[108,104],[132,104]].forEach(function(q){b+='<rect x="'+q[0]+'" y="'+q[1]+'" width="11" height="4" rx="2" fill="'+W+'"/>';});
+    b+='<path d="M222,124 h46 c4,-30 -6,-40 -23,-40 c-17,0 -27,10 -23,40z" fill="'+C+'"/><path d="M268,102 l16,-12" stroke="'+C+'" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M222,102 q-18,0 -14,20" stroke="'+C+'" stroke-width="5" fill="none"/><circle cx="245" cy="79" r="4" fill="'+C+'"/><path d="M240,68 q-6,-8 0,-16 M252,68 q-6,-8 0,-16" stroke="'+W+'" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  }
+  return '<svg class="art" viewBox="0 0 320 160" role="img" aria-label="'+esc(p.name)+' sxematik tasviri"><rect width="320" height="160" fill="'+S+'"/><rect y="132" width="320" height="28" fill="var(--line)"/>'+b+'</svg>';
+}
+function pinPath(type){
+  if(type==='sight') return '<circle class="shape" r="10"/>';
+  if(type==='hotel') return '<rect class="shape" x="-9" y="-9" width="18" height="18" rx="4"/>';
+  return '<rect class="shape" x="-8" y="-8" width="16" height="16" rx="2" transform="rotate(45)"/>';
+}
+
+/* ---------- hero route map ---------- */
+function renderRouteMap(){
+  var W=800,H=461,bb=[63.4,70.0,38.9,41.8];
+  function pr(lat,lon){return [ (lon-bb[0])/(bb[1]-bb[0])*W, (bb[3]-lat)/(bb[3]-bb[2])*H ];}
+  var tk=pr(41.2995,69.2401), sm=pr(39.627,66.975), bk=pr(39.7747,64.4286);
+  var s='<svg class="routemap" viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Toshkent, Samarqand va Buxoro yo\'nalishi">';
+  s+='<g stroke="#ffffff" stroke-opacity=".08">';
+  for(var i=1;i<8;i++){s+='<line x1="'+i*100+'" y1="0" x2="'+i*100+'" y2="'+H+'"/>';}
+  for(var j=1;j<5;j++){s+='<line x1="0" y1="'+j*100+'" x2="'+W+'" y2="'+j*100+'"/>';}
+  s+='</g>';
+  s+='<line x1="'+tk[0]+'" y1="'+tk[1]+'" x2="'+sm[0]+'" y2="'+sm[1]+'" stroke="var(--hero-line)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>';
+  s+='<line x1="'+sm[0]+'" y1="'+sm[1]+'" x2="'+bk[0]+'" y2="'+bk[1]+'" stroke="var(--hero-line)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>';
+  var m1=[(tk[0]+sm[0])/2-30,(tk[1]+sm[1])/2-4], m2=[(sm[0]+bk[0])/2,(sm[1]+bk[1])/2-44];
+  s+='<text x="'+m1[0]+'" y="'+m1[1]+'" fill="var(--on-hero-muted)" font-size="25" text-anchor="end">≈ 300 km</text><text x="'+m1[0]+'" y="'+(m1[1]+28)+'" fill="var(--on-hero-muted)" font-size="22" text-anchor="end">poyezd 2 s 10 d</text>';
+  s+='<text x="'+m2[0]+'" y="'+m2[1]+'" fill="var(--on-hero-muted)" font-size="25" text-anchor="middle">≈ 270 km</text><text x="'+m2[0]+'" y="'+(m2[1]+28)+'" fill="var(--on-hero-muted)" font-size="22" text-anchor="middle">poyezd ≈ 2 s</text>';
+  // nodes
+  s+='<g><circle cx="'+tk[0]+'" cy="'+tk[1]+'" r="13" fill="var(--on-hero)"/><text x="'+(tk[0]-24)+'" y="'+(tk[1]+10)+'" fill="var(--on-hero)" font-size="30" font-weight="700" text-anchor="end">Toshkent</text></g>';
+  function node(city,label,pt,dy){
+    return '<g class="rm-node" data-city="'+city+'" tabindex="0" role="button" aria-label="'+label+' xaritasini ochish">'+
+      '<circle class="ring" cx="'+pt[0]+'" cy="'+pt[1]+'" r="25" fill="none" stroke="var(--hero-line)" stroke-width="3"/>'+
+      '<circle cx="'+pt[0]+'" cy="'+pt[1]+'" r="14" fill="var(--on-hero)"/>'+
+      '<text x="'+pt[0]+'" y="'+(pt[1]+dy)+'" fill="var(--on-hero)" font-size="30" font-weight="700" text-anchor="middle">'+label+'</text></g>';
+  }
+  s+=node('samarqand','Samarqand',sm,62);
+  s+=node('buxoro','Buxoro',bk,62);
+  s+='</svg>';
+  $('routemap-host').innerHTML=s;
+}
+
+/* ---------- map ---------- */
+function renderMap(){
+  var c=cityData(), b=c.bbox, W=800, H=600;
+  function pr(p){return [ (p.lon-b[0])/(b[1]-b[0])*W, (b[3]-p.lat)/(b[3]-b[2])*H ];}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="'+c.label+' sxematik xaritasi">';
+  s+='<rect class="m-bg" width="'+W+'" height="'+H+'"/>';
+  for(var i=1;i<8;i++){s+='<line class="grid" x1="'+i*100+'" y1="0" x2="'+i*100+'" y2="'+H+'"/>';}
+  for(var j=1;j<6;j++){s+='<line class="grid" x1="0" y1="'+j*100+'" x2="'+W+'" y2="'+j*100+'"/>';}
+  // scale bar, 1 km
+  var kmLat=1/111.32, pxPerKm=H/(b[3]-b[2])*kmLat;
+  s+='<g transform="translate(24,'+(H-28)+')"><line x1="0" y1="0" x2="'+pxPerKm.toFixed(1)+'" y2="0" stroke="var(--muted)" stroke-width="3"/><line x1="0" y1="-6" x2="0" y2="6" stroke="var(--muted)" stroke-width="3"/><line x1="'+pxPerKm.toFixed(1)+'" y1="-6" x2="'+pxPerKm.toFixed(1)+'" y2="6" stroke="var(--muted)" stroke-width="3"/><text class="m-text" x="'+(pxPerKm+10).toFixed(1)+'" y="5">1 km</text></g>';
+  // north
+  s+='<g transform="translate('+(W-34)+',44)"><path d="M0,-22 L9,8 L0,2 L-9,8 Z" fill="var(--muted)"/><text class="m-text" x="0" y="26" text-anchor="middle">Sh</text></g>';
+  var vis=c.places.filter(function(p){return state.types[p.type];});
+  var rest=vis.filter(function(p){return p.id!==state.sel;});
+  var sel=vis.filter(function(p){return p.id===state.sel;})[0];
+  function pin(p,isSel){
+    var xy=pr(p);
+    return '<g class="pin t-'+p.type+'" transform="translate('+xy[0].toFixed(1)+','+xy[1].toFixed(1)+')" data-sel="'+p.id+'" tabindex="0" role="button" aria-label="'+esc(p.name)+', '+BASE_TYPES[p.type]+'">'+
+      '<title>'+esc(p.name)+'</title>'+(isSel?'<circle class="ring" r="17"/>':'')+pinPath(p.type)+'</g>';
+  }
+  rest.forEach(function(p){s+=pin(p,false);});
+  if(sel){
+    s+=pin(sel,true);
+    var xy=pr(sel), w=sel.name.length*7.6+22, lx=Math.min(Math.max(xy[0]-w/2,8),W-w-8), ly=xy[1]-52;
+    if(ly<8){ly=xy[1]+26;}
+    s+='<g class="pin-label" pointer-events="none"><rect x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" width="'+w.toFixed(1)+'" height="28" rx="7"/><text x="'+(lx+11).toFixed(1)+'" y="'+(ly+19).toFixed(1)+'">'+esc(sel.name)+'</text></g>';
+  }
+  s+='</svg>';
+  $('map-host').innerHTML=s;
+}
+
+function renderFilters(){
+  var h='';
+  ['sight','hotel','food'].forEach(function(t){
+    h+='<button type="button" class="chip t-'+t+'" data-type="'+t+'" aria-pressed="'+state.types[t]+'"><span class="glyph '+t+'"></span>'+BASE_TYPES[t]+'</button>';
+  });
+  $('map-filters').innerHTML=h;
+}
+
+function renderDetail(){
+  var p=state.sel?placeById(state.sel):null;
+  var el=$('detail');
+  if(!p){el.innerHTML='<p class="note">Xaritadagi belgini yoki ro\'yxatdagi joyni tanlang.</p>';return;}
+  var L=mapsLinks(p), h='';
+  h+=art(p)+(p.img?'':'<div class="artcap">Sxematik tasvir. Haqiqiy rasmlar uchun «Rasmlar» tugmasini bosing.</div>');
+  h+='<span class="kind t-'+p.type+'"><span class="glyph '+p.type+'"></span>'+BASE_TYPES[p.type]+(p.tag?' · '+esc(p.tag):'')+'</span>';
+  h+='<h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p><dl class="facts">';
+  if(p.type==='sight'){
+    h+='<dt>Chipta</dt><dd class="num">'+esc(p.price)+'</dd><dt>Ish vaqti</dt><dd class="num">'+esc(p.hours)+'</dd><dt>Ajrating</dt><dd>'+esc(p.time)+'</dd>';
+  } else if(p.type==='hotel'){
+    h+='<dt>Narx</dt><dd class="num">'+esc(p.price)+' <span class="note">kechasiga</span></dd><dt>Daraja</dt><dd>'+TIERS[p.tier]+'</dd><dt>Hudud</dt><dd>'+esc(p.area)+'</dd>';
+  } else {
+    h+='<dt>Chek</dt><dd class="num">'+esc(p.price)+' <span class="note">bir kishiga</span></dd><dt>Oshxona</dt><dd>'+esc(p.cuisine)+'</dd><dt>Tatib ko\'ring</dt><dd>'+esc(p.dish)+'</dd>';
+  }
+  h+='</dl><div class="acts"><a class="btn primary" href="'+L.gd+'" target="_blank" rel="noopener">Yo\'nalish</a><a class="btn" href="'+L.g+'" target="_blank" rel="noopener">Google Maps</a><a class="btn" href="'+L.y+'" target="_blank" rel="noopener">Yandex</a><a class="btn" href="'+L.i+'" target="_blank" rel="noopener">Rasmlar</a><a class="btn" href="'+ygLink(null,p)+'" target="_blank" rel="noopener">Yandex Go taksi</a></div>';
+  if(p.type!=='sight'){h+='<p class="note">Xaritadagi joy taxminiy. Aniq manzilni Google Maps yoki Yandex ochib tekshiring.</p>';}
+  else {h+='<p class="note">Narx va ish vaqti o\'zgarishi mumkin, borishdan oldin tekshiring.</p>';}
+  el.innerHTML=h;
+}
+
+function renderList(){
+  var c=cityData(), h='';
+  c.places.filter(function(p){return state.types[p.type];}).forEach(function(p){
+    var sub=p.type==='sight'?p.price:(p.type==='hotel'?p.price:p.price);
+    h+='<button type="button" data-sel="'+p.id+'" aria-current="'+(p.id===state.sel)+'"><span class="glyph '+p.type+' t-'+p.type+'"></span><span class="nm">'+esc(p.name)+'<span class="sub num">'+esc(sub)+'</span></span></button>';
+  });
+  $('plist').innerHTML=h||'<p class="note" style="padding:14px">Hech bir tur tanlanmagan.</p>';
+}
+
+function renderTransport(){
+  var tabs='';
+  Object.keys(ROUTES).forEach(function(k){tabs+='<button type="button" class="tab" data-route="'+k+'" aria-pressed="'+(state.route===k)+'">'+ROUTES[k].label+'</button>';});
+  $('route-tabs').innerHTML=tabs;
+  var h='';
+  ROUTES[state.route].opts.forEach(function(o){
+    h+='<div class="opt"><span class="mode">'+o.mode+'</span><h3>'+esc(o.name)+'</h3><div class="price num">'+esc(o.price)+'</div><div class="time num">'+esc(o.time)+'</div><p class="note">'+esc(o.note)+'</p></div>';
+  });
+  $('route-opts').innerHTML=h;
+  var c=cityData(), t='';
+  c.tips.forEach(function(x){
+    t+='<div class="tipbox"><h3>'+esc(c.label)+': '+esc(x.h.toLowerCase())+'</h3><ul>'+x.l.map(function(i){return '<li>'+esc(i)+'</li>';}).join('')+'</ul></div>';
+  });
+  $('city-tips').innerHTML=t;
+}
+
+function renderHotels(){
+  var c=cityData();
+  $('hotel-title').textContent=c.label+'dagi mehmonxonalar';
+  var h='';
+  [['all','Barchasi']].concat(Object.keys(TIERS).map(function(k){return [k,TIERS[k]];})).forEach(function(t){
+    h+='<button type="button" class="chip tier" data-tier="'+t[0]+'" aria-pressed="'+(state.tier===t[0])+'">'+t[1]+'</button>';
+  });
+  $('tier-filters').innerHTML=h;
+  var cards='';
+  c.places.filter(function(p){return p.type==='hotel'&&(state.tier==='all'||p.tier===state.tier);}).forEach(function(p){
+    var L=mapsLinks(p);
+    cards+='<article class="card t-hotel">'+art(p)+'<span class="badge">'+TIERS[p.tier]+' · '+esc(p.area)+'</span><h3>'+esc(p.name)+'</h3><div class="price num">'+esc(p.price)+' <small>kechasiga</small></div><p class="grow">'+esc(p.desc)+'</p><button type="button" class="link" data-show="'+p.id+'">Xaritada ko\'rsatish</button><a href="'+L.g+'" target="_blank" rel="noopener">Google Maps\'da ochish</a></article>';
+  });
+  $('hotel-cards').innerHTML=cards||'<p class="note">Bu darajada mehmonxona topilmadi.</p>';
+}
+
+function renderFood(){
+  var c=cityData();
+  $('food-title').textContent=c.label+'dagi kafe va restoranlar';
+  var cards='';
+  c.places.filter(function(p){return p.type==='food';}).forEach(function(p){
+    var L=mapsLinks(p);
+    cards+='<article class="card t-food">'+art(p)+'<span class="badge">'+esc(p.cuisine)+'</span><h3>'+esc(p.name)+'</h3><div class="price num">'+esc(p.price)+' <small>bir kishiga</small></div><p class="grow">'+esc(p.desc)+' Tatib ko\'ring: '+esc(p.dish)+'.</p><button type="button" class="link" data-show="'+p.id+'">Xaritada ko\'rsatish</button><a href="'+L.g+'" target="_blank" rel="noopener">Google Maps\'da ochish</a></article>';
+  });
+  $('food-cards').innerHTML=cards;
+}
+
+function renderCityLabels(){
+  $('map-title').textContent=cityData().label+' xaritasi';
+  $('city-banner').innerHTML=cityBanner(state.city);
+  Array.prototype.forEach.call(document.querySelectorAll('.seg button'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-city')===state.city));});
+}
+
+function renderAll(){
+  renderCityLabels();renderFilters();renderMap();renderDetail();renderList();renderTransport();renderHotels();renderFood();renderTours();renderTaxi();renderRealMap();
+}
+
+function setCity(c,skipHash){
+  if(!D[c])return;
+  state.city=c;state.tier='all';
+  document.documentElement.setAttribute('data-city',c);
+  state.sel=D[c].places.filter(function(p){return p.type==='sight';})[0].id;
+  state.types={sight:true,hotel:true,food:true};
+  if(!skipHash){try{history.replaceState(null,'','#'+c);}catch(e){}}
+  renderAll();
+}
+function select(id){
+  var p=placeById(id);if(!p)return;
+  state.sel=id;state.types[p.type]=true;
+  renderFilters();renderMap();renderDetail();renderList();
+}
+
+/* ---------- calculator ---------- */
+function fillSelect(id,obj,isArr){
+  var el=$(id),h='';
+  if(isArr){obj.forEach(function(o,i){h+='<option value="'+i+'">'+esc(optLabel(o))+'</option>';});}
+  else{Object.keys(obj).forEach(function(k){h+='<option value="'+k+'">'+esc(obj[k].label)+'</option>';});}
+  el.innerHTML=h;
+}
+function num(id,min,max){var v=parseInt($(id).value,10);if(isNaN(v))v=min;return Math.min(Math.max(v,min),max);}
+function computeCost(cfg,people){
+  var rooms=Math.ceil(people/2), nights=cfg.ns+cfg.nb, days=nights+1;
+  function tr(o){return o.per==='c'?o.v:o.v*people;}
+  var r={rooms:rooms,nights:nights,days:days};
+  r.hotel=HOTEL_PRICE[cfg.hotel].v*rooms*nights;
+  r.meals=MEAL[cfg.meal].v*people*days;
+  r.sights=SIGHTS_PER_DAY*people*days;
+  r.t1=tr(T1[cfg.t1]); r.t2=tr(T2[cfg.t2]); r.t3=tr(T3[cfg.t3]);
+  r.total=r.hotel+r.meals+r.sights+r.t1+r.t2+r.t3;
+  return r;
+}
+function calc(){
+  var people=num('c-people',1,12);
+  var cfg={ns:num('c-ns',0,14),nb:num('c-nb',0,14),hotel:$('c-hotel').value,meal:$('c-meal').value,t1:parseInt($('c-t1').value,10),t2:parseInt($('c-t2').value,10),t3:parseInt($('c-t3').value,10)};
+  var r=computeCost(cfg,people);
+  $('c-total').textContent=fmt(r.total);
+  $('c-per').textContent='Bir kishiga ≈ '+fmt(r.total/people)+' · '+r.nights+' kecha';
+  var rows=[['Mehmonxona ('+r.rooms+' xona × '+r.nights+' kecha)',r.hotel],['Ovqatlanish ('+r.days+' kun)',r.meals],['Muzey va chiptalar',r.sights],[T1[cfg.t1].n,r.t1],[T2[cfg.t2].n,r.t2],[T3[cfg.t3].n,r.t3]];
+  $('c-rows').innerHTML=rows.map(function(x){return '<li><span>'+esc(x[0])+'</span><span class="num">'+fmt(x[1])+'</span></li>';}).join('');
+}
+function applyCfg(cfg){
+  $('c-ns').value=cfg.ns;$('c-nb').value=cfg.nb;$('c-hotel').value=cfg.hotel;$('c-meal').value=cfg.meal;
+  $('c-t1').value=cfg.t1;$('c-t2').value=cfg.t2;$('c-t3').value=cfg.t3;
+  calc();
+}
+
+/* ---------- tours ---------- */
+function mv(t,text){return {t:t,k:'move',text:text};}
+function it(t,k,id){return {t:t,k:k,id:id};}
+var TOURS={
+  self:[
+    {id:'t-sam1',title:'Samarqand, 1 kun',sub:"Kunlik ziyorat, Toshkentdan kelib-ketish",dur:'1 kun',calc:{ns:0,nb:0,hotel:'mid',meal:'mid',t1:0,t2:3,t3:3},days:[
+      {title:'Bir kunda Samarqand',items:[mv('07:00',"Toshkent → Samarqand, Afrosiyob poyezdi"),it('09:30','sight','s-siyob'),it('10:30','sight','s-bibixonim'),it('11:30','sight','s-shohizinda'),it('13:00','food','f-karimbek'),it('14:30','sight','s-guriamir'),it('16:00','sight','s-registon'),it('18:30','food','f-platan'),mv('20:30',"Samarqand → Toshkent, kechki Afrosiyob")]}
+    ]},
+    {id:'t-sam2',title:'Samarqand, 2 kun 1 kecha',sub:"Hafta oxiri uchun, shoshilmasdan",dur:'2 kun',calc:{ns:1,nb:0,hotel:'mid',meal:'mid',t1:0,t2:3,t3:3},days:[
+      {title:'1-kun: markaz',items:[mv('08:00',"Toshkent → Samarqand, Afrosiyob poyezdi"),it('11:00','sight','s-guriamir'),it('13:00','food','f-oldcity'),it('15:00','sight','s-registon'),it('19:00','food','f-platan'),it('21:30','hotel','h-platan')]},
+      {title:'2-kun: bozor, Shohizinda, rasadxona',items:[it('08:30','sight','s-siyob'),it('09:30','sight','s-bibixonim'),it('11:00','sight','s-shohizinda'),it('12:00','sight','s-xizr'),it('13:00','food','f-bibixonim'),it('15:00','sight','s-ulugbek'),mv('18:30',"Samarqand → Toshkent, Afrosiyob")]}
+    ]},
+    {id:'t-bux2',title:'Buxoro, 2 kun 1 kecha',sub:"Samolyotda borib, eski shaharni aylanish",dur:'2 kun',calc:{ns:0,nb:1,hotel:'mid',meal:'mid',t1:3,t2:3,t3:0},days:[
+      {title:"1-kun: eski shahar",items:[mv('08:00',"Toshkent → Buxoro, samolyot (≈ 1 s 10 d)"),it('10:30','sight','s-toqi'),it('11:30','sight','s-kalon'),it('13:00','food','f-oldbukhara'),it('14:30','sight','s-ark'),it('16:00','sight','s-bolohovuz'),it('19:00','sight','s-labihovuz'),it('20:00','food','f-lyabi'),it('22:00','hotel','h-komil')]},
+      {title:"2-kun: maqbara va saroy",items:[it('09:00','sight','s-somoniy'),it('10:30','sight','s-chorminor'),it('12:30','food','f-chasmai'),it('14:00','sight','s-sitorai'),mv('18:00',"Buxoro → Toshkent, samolyot")]}
+    ]},
+    {id:'t-classic',title:"Ipak yo'li klassikasi, 4 kun 3 kecha",sub:"Samarqand va Buxoro bir safarda",dur:'4 kun',calc:{ns:1,nb:2,hotel:'mid',meal:'mid',t1:0,t2:0,t3:0},days:[
+      {title:'1-kun: Samarqandga kelish',items:[mv('08:00',"Toshkent → Samarqand, Afrosiyob poyezdi"),it('11:00','sight','s-guriamir'),it('13:00','food','f-oldcity'),it('15:00','sight','s-registon'),it('19:00','food','f-platan'),it('21:30','hotel','h-registanplaza')]},
+      {title:'2-kun: Samarqanddan Buxoroga',items:[it('08:30','sight','s-siyob'),it('09:30','sight','s-bibixonim'),it('11:00','sight','s-shohizinda'),it('13:00','food','f-karimbek'),mv('15:30',"Samarqand → Buxoro, poyezd (≈ 2 soat)"),it('20:00','food','f-lyabi'),it('22:00','hotel','h-komil')]},
+      {title:"3-kun: Buxoro eski shahri",items:[it('09:00','sight','s-ark'),it('10:30','sight','s-bolohovuz'),it('11:30','sight','s-somoniy'),it('13:00','food','f-oldbukhara'),it('14:30','sight','s-kalon'),it('16:00','sight','s-toqi'),it('19:00','sight','s-labihovuz'),it('20:00','food','f-bella')]},
+      {title:'4-kun: qaytish',items:[it('09:00','sight','s-chorminor'),it('11:00','food','f-chasmai'),mv('14:00',"Buxoro → Toshkent, samolyot (≈ 1 s 10 d)")]}
+    ]},
+    {id:'t-premium',title:'Premium safar, 5 kun 4 kecha',sub:"Boutique mehmonxonalar, qo'shimcha joylar bilan",dur:'5 kun',calc:{ns:2,nb:2,hotel:'boutique',meal:'good',t1:0,t2:0,t3:0},days:[
+      {title:'1-kun: Samarqand',items:[mv('08:00',"Toshkent → Samarqand, Afrosiyob (biznes sinf)"),it('11:00','sight','s-registon'),it('13:30','food','f-samarkand'),it('15:30','sight','s-guriamir'),it('19:30','food','f-platan'),it('22:00','hotel','h-emirkhan')]},
+      {title:'2-kun: bozor, Shohizinda, rasadxona',items:[it('08:30','sight','s-siyob'),it('09:30','sight','s-bibixonim'),it('11:00','sight','s-shohizinda'),it('12:00','sight','s-xizr'),it('13:00','food','f-bibixonim'),it('15:00','sight','s-ulugbek'),it('16:30','sight','s-afrosiyob'),it('19:30','food','f-karimbek'),it('22:00','hotel','h-emirkhan')]},
+      {title:"3-kun: Buxoroga ko'chish",items:[mv('08:30',"Samarqand → Buxoro, poyezd"),it('12:30','food','f-minzifarest'),it('15:00','sight','s-toqi'),it('16:30','sight','s-kalon'),it('19:00','sight','s-labihovuz'),it('20:00','food','f-lyabi'),it('22:00','hotel','h-lyabihouse')]},
+      {title:'4-kun: Buxoro va atrofi',items:[it('09:00','sight','s-ark'),it('10:30','sight','s-bolohovuz'),it('11:30','sight','s-somoniy'),it('13:00','food','f-oldbukhara'),it('15:00','sight','s-chorminor'),it('16:30','sight','s-sitorai'),it('20:00','food','f-bella'),it('22:00','hotel','h-lyabihouse')]},
+      {title:'5-kun: qaytish',items:[it('10:00','food','f-chasmai'),mv('15:00',"Buxoro → Toshkent, samolyot")]}
+    ]},
+    {id:'t-budget',title:'Byudjet safar, 3 kun 2 kecha',sub:"Sharq poyezdi, mehmon uylari, arzon taomlar",dur:'3 kun',calc:{ns:1,nb:1,hotel:'budget',meal:'cheap',t1:1,t2:1,t3:2},days:[
+      {title:'1-kun: Samarqand',items:[mv('06:30',"Toshkent → Samarqand, Sharq poyezdi"),it('11:00','sight','s-registon'),it('13:00','food','f-bibixonim'),it('14:30','sight','s-guriamir'),it('16:00','sight','s-siyob'),it('21:00','hotel','h-antica')]},
+      {title:'2-kun: Buxoroga yo\'l',items:[it('08:30','sight','s-bibixonim'),it('09:30','sight','s-shohizinda'),mv('12:00',"Samarqand → Buxoro, taksi (bir o'rin, ≈ 3 soat)"),it('16:30','sight','s-toqi'),it('19:00','sight','s-labihovuz'),it('20:00','food','f-lyabi'),it('22:00','hotel','h-sasha')]},
+      {title:'3-kun: Buxoro va qaytish',items:[it('09:00','sight','s-ark'),it('11:00','sight','s-kalon'),it('13:00','food','f-chasmai'),mv('15:00',"Buxoro → Toshkent, Sharq poyezdi")]}
+    ]}
+  ],
+  pack:[
+    {id:'p-sam2',ref:'t-sam2',title:'Hafta oxiri: Samarqand',sub:'2 kun, 1 kecha',dur:'2 kun',level:"O'rta",pans:'hb',guide:90000,transfers:2,calc:{ns:1,nb:0,hotel:'mid',t1:0,t2:3,t3:3},extra:["Afrosiyob chiptalari","Gid xizmati"]},
+    {id:'p-bux2',ref:'t-bux2',title:'Hafta oxiri: Buxoro',sub:'2 kun, 1 kecha',dur:'2 kun',level:"O'rta",pans:'hb',guide:90000,transfers:2,calc:{ns:0,nb:1,hotel:'mid',t1:3,t2:3,t3:0},extra:["Aviachiptalar","Gid xizmati"]},
+    {id:'p-classic',ref:'t-classic',title:"Ipak yo'li klassikasi",sub:'4 kun, 3 kecha',dur:'4 kun',level:"O'rta",pans:'hb',guide:90000,transfers:4,calc:{ns:1,nb:2,hotel:'mid',t1:0,t2:0,t3:0},extra:["Poyezd va aviachiptalar","Gid xizmati"]},
+    {id:'p-budget',ref:'t-budget',title:'Byudjet sayohat',sub:'3 kun, 2 kecha',dur:'3 kun',level:'Byudjet',pans:'b',guide:60000,transfers:3,calc:{ns:1,nb:1,hotel:'budget',t1:1,t2:1,t3:2},extra:["Sharq poyezdi chiptalari","Umumiy gid"]},
+    {id:'p-premium',ref:'t-premium',title:'Premium Ipak yo\'li',sub:'5 kun, 4 kecha',dur:'5 kun',level:'Premium',pans:'fb',guide:220000,transfers:6,calc:{ns:2,nb:2,hotel:'boutique',t1:0,t2:0,t3:0},extra:["Shaxsiy gid va haydovchi","Biznes sinf chiptalari"]}
+  ]
+};
+function tourById(id){var all=TOURS.self.concat(TOURS.pack);for(var i=0;i<all.length;i++){if(all[i].id===id)return all[i];}return null;}
+function pkgPrice(pk){
+  var cfg={ns:pk.calc.ns,nb:pk.calc.nb,hotel:pk.calc.hotel,meal:'cheap',t1:pk.calc.t1,t2:pk.calc.t2,t3:pk.calc.t3};
+  var r=computeCost(cfg,2), days=r.days;
+  var pp=(r.hotel+r.sights+r.t1+r.t2+r.t3)/2+PANS[pk.pans].v*days+pk.guide*days+pk.transfers*30000;
+  var low=Math.ceil(pp*1.15/10000)*10000;
+  return {low:low,high:Math.ceil(low*1.12/10000)*10000};
+}
+function hotelsOf(tour){
+  var names=[];
+  tour.days.forEach(function(d){d.items.forEach(function(x){if(x.k==='hotel'){var f=findPlace(x.id);if(f&&names.indexOf(f.p.name)<0)names.push(f.p.name);}});});
+  return names;
+}
+function stepHtml(x){
+  if(x.k==='move'){return '<li class="step"><span class="tm num">'+esc(x.t)+'</span><span class="mv">'+esc(x.text)+'</span></li>';}
+  var f=findPlace(x.id);if(!f)return '';
+  var p=f.p, sub=p.type==='sight'?p.price:(p.type==='hotel'?'Tunash · '+p.price+' kechasiga':p.cuisine+' · '+p.price);
+  return '<li class="step"><span class="tm num">'+esc(x.t)+'</span><span class="glyph '+p.type+' t-'+p.type+'" style="flex:none;align-self:center"></span><button type="button" data-tour-go="'+p.id+'">'+esc(p.name)+'<span class="sub num">'+esc(sub)+'</span></button></li>';
+}
+function renderTours(){
+  Array.prototype.forEach.call(document.querySelectorAll('#tour-mode button'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-tmode')===state.tmode));});
+  var list=TOURS[state.tmode];
+  if(!tourById(state.tour)||list.indexOf(tourById(state.tour))<0){state.tour=list[0].id;}
+  var h='';
+  list.forEach(function(t){
+    var price;
+    if(state.tmode==='pack'){var pp=pkgPrice(t);price='≈ '+fmt(pp.low)+' – '+fmt(pp.high)+' / kishi';}
+    else{var r=computeCost(t.calc,2);price='≈ '+fmt(r.total/2)+' / kishi';}
+    h+='<button type="button" class="tcard" data-tour="'+t.id+'" aria-current="'+(t.id===state.tour)+'"><span class="tt">'+esc(t.title)+'</span><span class="ts">'+esc(t.sub)+'</span><span class="tp num">'+esc(price)+'</span></button>';
+  });
+  $('tour-list').innerHTML=h;
+  var t=tourById(state.tour), src=t.ref?tourById(t.ref):t, d='';
+  if(state.tmode==='pack'){
+    var pp2=pkgPrice(t), hn=hotelsOf(src);
+    d+='<h3>'+esc(t.title)+'</h3><div class="tprice num">≈ '+fmt(pp2.low)+' – '+fmt(pp2.high)+'</div><div class="note">bir kishiga, ikki kishilik xonada, '+esc(t.sub)+'</div>';
+    d+='<div class="incl"><span>'+esc(t.extra[0])+'</span><span>Mehmonxona: '+TIERS[t.calc.hotel]+' daraja</span><span>Ovqat: '+esc(PANS[t.pans].label)+'</span><span>'+esc(t.extra[1])+'</span><span>Kirish chiptalari</span><span>Aeroport va vokzal transferi</span></div>';
+    if(hn.length){d+='<p class="note">Mehmonxona namunasi: '+esc(hn.join(', '))+'.</p>';}
+    d+='<p class="note" style="margin-top:6px">Bu namunaviy hisob, aniq narx va bo\'sh o\'rinlarni turoperatordan so\'rang. Dastur quyida.</p>';
+  } else {
+    var r2=computeCost(t.calc,2);
+    d+='<h3>'+esc(t.title)+'</h3><div class="tprice num">≈ '+fmt(r2.total/2)+'</div><div class="note">bir kishiga, ikki kishi bitta xonada (yo\'l, mehmonxona, ovqat va chiptalar bilan)</div>';
+    var hn2=hotelsOf(t);
+    d+='<div class="incl"><span>O\'zingiz boraverasiz</span><span>Mehmonxona: '+TIERS[t.calc.hotel]+' daraja</span><span>'+t.dur+'</span></div>';
+    if(hn2.length){d+='<p class="note">Tunash: '+esc(hn2.join(', '))+'.</p>';}
+    d+='<div class="tacts"><button type="button" class="btn" data-tcalc="'+t.id+'">Xarajat hisobida ochish</button></div>';
+  }
+  src.days.forEach(function(day){
+    var dn=[],dq='Samarkand';
+    day.items.forEach(function(x){if(x.id){var f=findPlace(x.id);if(f){dn.push(f.p.name);dq=D[f.city].q;}}});
+    var rl=dn.length?'<a class="btn small" href="'+gRoute(dn,dq,'driving')+'" target="_blank" rel="noopener">Haqiqiy xaritada</a>':'';
+    d+='<div class="day"><div class="dayhead"><h4>'+esc(day.title)+'</h4>'+rl+'</div><ul class="steps">'+day.items.map(stepHtml).join('')+'</ul></div>';
+  });
+  d+='<p class="note" style="margin-top:14px">Joy nomini bosing, xaritada ochiladi va rasmi, narxi hamda yo\'nalishi chiqadi.</p>';
+  $('tour-detail').innerHTML=d;
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',function(e){
+  var t=e.target.closest?e.target.closest('[data-city],[data-sel],[data-type],[data-route],[data-tier],[data-show],[data-tmode],[data-tour],[data-tour-go],[data-tcalc]'):null;
+  if(!t)return;
+  if(t.hasAttribute('data-tmode')){state.tmode=t.getAttribute('data-tmode');renderTours();return;}
+  if(t.hasAttribute('data-tour')){state.tour=t.getAttribute('data-tour');renderTours();return;}
+  if(t.hasAttribute('data-tcalc')){
+    var tt=tourById(t.getAttribute('data-tcalc'));
+    if(tt){applyCfg(tt.calc);var hc=$('hisob-bolimi');if(hc)hc.scrollIntoView({block:'start'});}
+    return;
+  }
+  if(t.hasAttribute('data-tour-go')){
+    var f=findPlace(t.getAttribute('data-tour-go'));
+    if(f){if(f.city!==state.city){setCity(f.city);}select(f.p.id);var mp=$('xarita-bolimi');if(mp)mp.scrollIntoView({block:'start'});}
+    return;
+  }
+  if(t.hasAttribute('data-city')){
+    setCity(t.getAttribute('data-city'));
+    if(t.classList.contains('rm-node')){var m=$('xarita-bolimi');if(m)m.scrollIntoView({block:'start'});}
+  } else if(t.hasAttribute('data-show')){
+    select(t.getAttribute('data-show'));
+    var mm=$('xarita-bolimi');if(mm)mm.scrollIntoView({block:'start'});
+  } else if(t.hasAttribute('data-sel')){select(t.getAttribute('data-sel'));}
+  else if(t.hasAttribute('data-type')){
+    var k=t.getAttribute('data-type');state.types[k]=!state.types[k];
+    var cur=state.sel?placeById(state.sel):null;
+    if(cur&&!state.types[cur.type]){state.sel=null;}
+    renderFilters();renderMap();renderDetail();renderList();
+  } else if(t.hasAttribute('data-route')){state.route=t.getAttribute('data-route');renderTransport();}
+  else if(t.hasAttribute('data-tier')){state.tier=t.getAttribute('data-tier');renderHotels();}
+});
+document.addEventListener('change',function(e){
+  var id=e.target&&e.target.id;
+  if(id==='tx-from'||id==='tx-to'||id==='tx-tariff'){calcTaxi();}
+});
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  var t=e.target;
+  if(t&&t.getAttribute&&(t.getAttribute('role')==='button')&&(t.hasAttribute('data-sel')||t.hasAttribute('data-city'))&&t.tagName.toLowerCase()==='g'){
+    e.preventDefault();t.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+  }
+});
+
+fillSelect('c-hotel',HOTEL_PRICE,false);fillSelect('c-meal',MEAL,false);
+fillSelect('c-t1',T1,true);fillSelect('c-t2',T2,true);fillSelect('c-t3',T3,true);
+$('c-hotel').value='mid';$('c-meal').value='mid';
+['c-people','c-ns','c-nb','c-hotel','c-meal','c-t1','c-t2','c-t3'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
+
+renderRouteMap();renderSkyline();
+var start='samarqand';
+try{var hh=(location.hash||'').replace('#','');if(D[hh])start=hh;}catch(e){}
+setCity(start,true);
+calc();
+})();
+</script>
+
+</body>
+</html>
